@@ -612,7 +612,7 @@ scoreScaler(day) = 1 + (0.05 * day)`}
             yLabel="Cost multiplier"
             maxX={900}
             maxY={650}
-            xTicks={[0, 50, 100, 200, 300, 500, 800]}
+            xTicks={[0, 20, 35, 50, 70, 100, 130, 160, 200, 300, 500, 800]}
             yTicks={[100, 200, 300, 400, 500, 600]}
             color="#e5719a"
             step
