@@ -131,17 +131,6 @@ const scoreScalerCurve = Array.from({ length: 8 }, (_, day) => ({
   y: (1 + day * 0.05) * 100,
 }));
 
-function pickChartTicks(values, maxTicks = 7) {
-  const uniqueValues = [...new Set(values)];
-  if (uniqueValues.length <= maxTicks) return uniqueValues;
-
-  const lastIndex = uniqueValues.length - 1;
-  return Array.from({ length: maxTicks }, (_, index) => {
-    const valueIndex = Math.round((index / (maxTicks - 1)) * lastIndex);
-    return uniqueValues[valueIndex];
-  });
-}
-
 const scoreScalerMaxX = Math.max(...scoreScalerCurve.map((point) => point.x));
 const scoreScalerMaxY = Math.max(...scoreScalerCurve.map((point) => point.y));
 const scoreScalerXTicks = [...new Set(scoreScalerCurve.map((point) => point.x))];

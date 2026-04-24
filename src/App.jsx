@@ -5,8 +5,10 @@ import Season1, { meta as season1Meta } from "./seasons/season1";
 import Season2, { meta as season2Meta } from "./seasons/season2";
 import Season3, { meta as season3Meta } from "./seasons/season3";
 import Season4, { meta as season4Meta } from "./seasons/season4";
+import Season5, { meta as season5Meta } from "./seasons/season5";
 
 const seasons = [
+  { meta: season5Meta, Component: Season5 },
   { meta: season4Meta, Component: Season4 },
   { meta: season3Meta, Component: Season3 },
   { meta: season2Meta, Component: Season2 },
