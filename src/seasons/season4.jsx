@@ -18,7 +18,7 @@ export const meta = {
   number: 4,
   title: "Season 4",
   subtitle: "Upcoming divisions, score-based rankings, and sharper rug scaling",
-  status: "upcoming",
+  status: "active",
   sections: [
     { id: "s4-overview", title: "Overview", icon: "🍪" },
     { id: "s4-payouts", title: "Divisions, Payouts & Score", icon: "🏆" },
