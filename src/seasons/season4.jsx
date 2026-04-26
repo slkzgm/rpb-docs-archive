@@ -75,6 +75,8 @@ const LEADERBOARD_CURVE_EXPONENT = 1.08;
 const STANDARD_LEADERBOARD_DEPTH = 100;
 const OPEN_LEADERBOARD_DEPTH = 50;
 const LEADERBOARD_TABLE_MAX_HEIGHT = 420;
+const leaderboardCurveXTicks = [1, 10, 25, 50, 75, 100];
+const leaderboardCurveYTicks = [0, 2, 4, 6, 8, 10, 12];
 
 function getLeaderboardWeight(rank) {
   return 1 / (rank + LEADERBOARD_CURVE_OFFSET) ** LEADERBOARD_CURVE_EXPONENT;
@@ -101,6 +103,29 @@ function buildLeaderboardRows(depth) {
     };
   });
 }
+
+function buildLeaderboardCurvePoints(depth) {
+  return Array.from({ length: depth }, (_, index) => {
+    const rank = index + 1;
+    return {
+      x: rank,
+      y: getLeaderboardShare(rank, depth) * 100,
+    };
+  });
+}
+
+const leaderboardCurveLines = [
+  {
+    label: "Standard top 100",
+    color: "#35b0e4",
+    points: buildLeaderboardCurvePoints(STANDARD_LEADERBOARD_DEPTH),
+  },
+  {
+    label: "Open top 50",
+    color: "#e5719a",
+    points: buildLeaderboardCurvePoints(OPEN_LEADERBOARD_DEPTH),
+  },
+];
 
 const matchupRows = [
   { lowerBound: 0, label: "<20%", multiplier: "2.00x", interpretation: "Very small bakery attacking far up" },
@@ -434,6 +459,18 @@ scoreScaler(day) = 1 + (0.05 * day)`}
             points={scoreScalerCurve}
             formatX={(value) => `D${value}`}
             formatY={(value) => `${(value / 100).toFixed(2)}x`}
+          />
+
+          <LeaderboardPayoutCurveChart
+            title="Leaderboard Payout Curve"
+            subtitle="Smooth rank weights remove cliffs while keeping top ranks meaningful"
+            xLabel="Rank"
+            yLabel="Share of leaderboard bucket"
+            maxRank={STANDARD_LEADERBOARD_DEPTH}
+            maxY={13}
+            xTicks={leaderboardCurveXTicks}
+            yTicks={leaderboardCurveYTicks}
+            lines={leaderboardCurveLines}
           />
 
           <SubTitle>Standard Leaderboard Payout</SubTitle>
@@ -1541,6 +1578,192 @@ function MechanicCurveChart({
           {yLabel}
         </text>
       </svg>
+    </div>
+  );
+}
+
+function LeaderboardPayoutCurveChart({
+  title,
+  subtitle,
+  xLabel,
+  yLabel,
+  maxRank,
+  maxY,
+  xTicks,
+  yTicks,
+  lines,
+}) {
+  const width = 640;
+  const height = 320;
+  const padding = { top: 24, right: 24, bottom: 54, left: 72 };
+  const plotWidth = width - padding.left - padding.right;
+  const plotHeight = height - padding.top - padding.bottom;
+
+  const getX = (value) =>
+    padding.left + ((value - 1) / (maxRank - 1)) * plotWidth;
+  const getY = (value) =>
+    padding.top + plotHeight - (value / maxY) * plotHeight;
+  const buildPath = (points) =>
+    points
+      .map((point, index) => {
+        const command = index === 0 ? "M" : "L";
+        return `${command} ${getX(point.x).toFixed(2)} ${getY(point.y).toFixed(2)}`;
+      })
+      .join(" ");
+
+  return (
+    <div
+      style={{
+        background: "#ffffff",
+        border: "1px solid #e8e4e0",
+        borderRadius: "18px",
+        padding: "16px 16px 12px",
+        marginBottom: 24,
+        boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
+      }}
+    >
+      <div style={{ marginBottom: 8 }}>
+        <div style={{ fontSize: "15px", fontWeight: 700, color: "#484646" }}>
+          {title}
+        </div>
+        <div style={{ fontSize: "12px", color: "#9a918a" }}>{subtitle}</div>
+      </div>
+
+      <svg
+        viewBox={`0 0 ${width} ${height}`}
+        style={{ width: "100%", height: "auto", display: "block" }}
+        role="img"
+        aria-label={title}
+      >
+        {yTicks.map((tick) => (
+          <g key={`leaderboard-y-${tick}`}>
+            <line
+              x1={padding.left}
+              x2={width - padding.right}
+              y1={getY(tick)}
+              y2={getY(tick)}
+              stroke="#f0ece8"
+              strokeWidth="1"
+            />
+            <text
+              x={padding.left - 10}
+              y={getY(tick) + 4}
+              textAnchor="end"
+              fontSize="11"
+              fill="#9a918a"
+              fontFamily="inherit"
+            >
+              {tick}%
+            </text>
+          </g>
+        ))}
+
+        {xTicks.map((tick) => (
+          <g key={`leaderboard-x-${tick}`}>
+            <line
+              x1={getX(tick)}
+              x2={getX(tick)}
+              y1={padding.top}
+              y2={height - padding.bottom}
+              stroke="#f6f3f0"
+              strokeWidth="1"
+            />
+            <text
+              x={getX(tick)}
+              y={height - padding.bottom + 18}
+              textAnchor="middle"
+              fontSize="11"
+              fill="#9a918a"
+              fontFamily="inherit"
+            >
+              {tick}
+            </text>
+          </g>
+        ))}
+
+        <line
+          x1={padding.left}
+          x2={padding.left}
+          y1={padding.top}
+          y2={height - padding.bottom}
+          stroke="#d8d1cb"
+          strokeWidth="1.5"
+        />
+        <line
+          x1={padding.left}
+          x2={width - padding.right}
+          y1={height - padding.bottom}
+          y2={height - padding.bottom}
+          stroke="#d8d1cb"
+          strokeWidth="1.5"
+        />
+
+        {lines.map((line) => (
+          <path
+            key={line.label}
+            d={buildPath(line.points)}
+            fill="none"
+            stroke={line.color}
+            strokeWidth="3"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        ))}
+
+        {lines.map((line) => (
+          <circle
+            key={`${line.label}-rank-1`}
+            cx={getX(line.points[0].x)}
+            cy={getY(line.points[0].y)}
+            r="4.5"
+            fill={line.color}
+            stroke="#ffffff"
+            strokeWidth="2"
+          />
+        ))}
+
+        <text
+          x={width / 2}
+          y={height - 10}
+          textAnchor="middle"
+          fontSize="12"
+          fill="#7a726b"
+          fontFamily="inherit"
+        >
+          {xLabel}
+        </text>
+        <text
+          x={18}
+          y={height / 2}
+          textAnchor="middle"
+          fontSize="12"
+          fill="#7a726b"
+          fontFamily="inherit"
+          transform={`rotate(-90 18 ${height / 2})`}
+        >
+          {yLabel}
+        </text>
+      </svg>
+
+      <div
+        style={{
+          display: "flex",
+          gap: 14,
+          flexWrap: "wrap",
+          justifyContent: "flex-end",
+          marginTop: 8,
+        }}
+      >
+        {lines.map((line) => (
+          <div
+            key={line.label}
+            style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "12px", color: "#5f5f5f" }}
+          >
+            <span style={{ width: 16, height: 3, background: line.color, borderRadius: 999 }} />
+            {line.label}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
