@@ -75,7 +75,8 @@ const LEADERBOARD_CURVE_EXPONENT = 1.08;
 const STANDARD_LEADERBOARD_DEPTH = 100;
 const OPEN_LEADERBOARD_DEPTH = 50;
 const LEADERBOARD_TABLE_MAX_HEIGHT = 420;
-const leaderboardCurveXTicks = [1, 10, 25, 50, 75, 100];
+const standardLeaderboardCurveXTicks = [1, 10, 25, 50, 75, 100];
+const openLeaderboardCurveXTicks = [1, 10, 25, 50];
 const leaderboardCurveYTicks = [0, 2, 4, 6, 8, 10, 12];
 
 function getLeaderboardWeight(rank) {
@@ -114,12 +115,15 @@ function buildLeaderboardCurvePoints(depth) {
   });
 }
 
-const leaderboardCurveLines = [
+const standardLeaderboardCurveLines = [
   {
     label: "Standard top 100",
     color: "#35b0e4",
     points: buildLeaderboardCurvePoints(STANDARD_LEADERBOARD_DEPTH),
   },
+];
+
+const openLeaderboardCurveLines = [
   {
     label: "Open top 50",
     color: "#e5719a",
@@ -461,18 +465,6 @@ scoreScaler(day) = 1 + (0.05 * day)`}
             formatY={(value) => `${(value / 100).toFixed(2)}x`}
           />
 
-          <LeaderboardPayoutCurveChart
-            title="Leaderboard Payout Curve"
-            subtitle="Smooth rank weights remove cliffs while keeping top ranks meaningful"
-            xLabel="Rank"
-            yLabel="Share of leaderboard bucket"
-            maxRank={STANDARD_LEADERBOARD_DEPTH}
-            maxY={13}
-            xTicks={leaderboardCurveXTicks}
-            yTicks={leaderboardCurveYTicks}
-            lines={leaderboardCurveLines}
-          />
-
           <SubTitle>Standard Leaderboard Payout</SubTitle>
           <P>
             The Standard leaderboard receives 40% of the Standard division pool.
@@ -485,6 +477,17 @@ scoreScaler(day) = 1 + (0.05 * day)`}
 leaderboardPayout(rank) = leaderboardBucket * leaderboardWeight(rank) / totalTop100Weight`}
             </pre>
           </Code>
+          <LeaderboardPayoutCurveChart
+            title="Standard Leaderboard Payout Curve"
+            subtitle="Top 100 Standard ranks, normalized across the Standard leaderboard bucket"
+            xLabel="Standard rank"
+            yLabel="Share of Standard leaderboard bucket"
+            maxRank={STANDARD_LEADERBOARD_DEPTH}
+            maxY={13}
+            xTicks={standardLeaderboardCurveXTicks}
+            yTicks={leaderboardCurveYTicks}
+            lines={standardLeaderboardCurveLines}
+          />
           <TableWrapper maxHeight={LEADERBOARD_TABLE_MAX_HEIGHT}>
             <thead>
               <tr>
@@ -526,6 +529,17 @@ leaderboardPayout(rank) = leaderboardBucket * leaderboardWeight(rank) / totalTop
 leaderboardPayout(rank) = leaderboardBucket * leaderboardWeight(rank) / totalTop50Weight`}
             </pre>
           </Code>
+          <LeaderboardPayoutCurveChart
+            title="Open Leaderboard Payout Curve"
+            subtitle="Top 50 Open ranks, normalized across the Open leaderboard bucket"
+            xLabel="Open rank"
+            yLabel="Share of Open leaderboard bucket"
+            maxRank={OPEN_LEADERBOARD_DEPTH}
+            maxY={13}
+            xTicks={openLeaderboardCurveXTicks}
+            yTicks={leaderboardCurveYTicks}
+            lines={openLeaderboardCurveLines}
+          />
           <TableWrapper maxHeight={LEADERBOARD_TABLE_MAX_HEIGHT}>
             <thead>
               <tr>
