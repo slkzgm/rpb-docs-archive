@@ -103,9 +103,9 @@ export function ActionCard({ name, effect, duration, cost, success, cooldown, ty
   );
 }
 
-export function TableWrapper({ children, maxHeight }) {
+export function TableWrapper({ children }) {
   return (
-    <div style={{ overflowX: "auto", overflowY: maxHeight ? "auto" : "hidden", maxHeight, marginBottom: 20, background: "#ffffff", border: "1px solid #e8e4e0", borderRadius: "16px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
+    <div style={{ overflowX: "auto", marginBottom: 20, background: "#ffffff", border: "1px solid #e8e4e0", borderRadius: "16px", boxShadow: "0 2px 8px rgba(0,0,0,0.04)" }}>
       <table
         style={{
           width: "100%",
@@ -132,9 +132,6 @@ export function Th({ children, align = "left" }) {
         letterSpacing: "0.5px",
         fontWeight: 600,
         background: "#faf8f6",
-        position: "sticky",
-        top: 0,
-        zIndex: 1,
       }}
     >
       {children}
