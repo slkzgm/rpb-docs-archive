@@ -69,7 +69,7 @@ const standardLeaderboardRows = [
   { place: "4-10", share: "3.2% each" },
   { place: "11-25", share: "1.6% each" },
   { place: "26-50", share: "0.6% each" },
-  { place: "51-100", share: "0.28% each" },
+  { place: "51-100", share: "0.292% each" },
 ];
 
 const standardActivityRows = [
@@ -90,7 +90,7 @@ const openLeaderboardRows = [
   { place: "9", share: "2.7%" },
   { place: "10", share: "2.4%" },
   { place: "11-25", share: "2.24% each" },
-  { place: "26-50", share: "0.625% each" },
+  { place: "26-50", share: "0.512% each" },
 ];
 
 const matchupRows = [
