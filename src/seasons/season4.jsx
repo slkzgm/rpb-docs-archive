@@ -60,6 +60,10 @@ const changelog = [
     type: "changed",
     description: "Payouts are split between Standard leaderboard, Standard activity, and Open leaderboard",
   },
+  {
+    type: "changed",
+    description: "Standard activity payouts are split evenly across eligible Standard players",
+  },
 ];
 
 const standardLeaderboardRows = [
@@ -70,12 +74,6 @@ const standardLeaderboardRows = [
   { place: "11-25", share: "1.6% each" },
   { place: "26-50", share: "0.6% each" },
   { place: "51-100", share: "0.28% each" },
-];
-
-const standardActivityRows = [
-  { tier: "Tier A", share: "50%" },
-  { tier: "Tier B", share: "30%" },
-  { tier: "Tier C", share: "20%" },
 ];
 
 const openLeaderboardRows = [
@@ -284,7 +282,7 @@ export default function Season4({ activeSection }) {
               {
                 label: "Standard Activity",
                 value: "35%",
-                detail: "Tiered activity payout for Standard bakeries",
+                detail: "Even activity payout for eligible Standard players",
                 background:
                   "linear-gradient(135deg, rgba(220,131,96,0.16), rgba(220,131,96,0.04))",
                 border: "#efb59e",
@@ -432,25 +430,15 @@ scoreScaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Standard Activity Payout</SubTitle>
           <P>
-            Standard activity receives 35% of the total prize pool. Qualified
-            Standard bakeries are grouped into three activity tiers.
+            Standard activity receives 35% of the total prize pool. The
+            activity bucket is divided evenly across all eligible Standard
+            players.
           </P>
-          <TableWrapper>
-            <thead>
-              <tr>
-                <Th>Tier</Th>
-                <Th align="right">Share of Standard Activity Bucket</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {standardActivityRows.map((row) => (
-                <tr key={row.tier}>
-                  <Td highlight>{row.tier}</Td>
-                  <Td align="right">{row.share}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrapper>
+          <Code>
+            <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
+{`eligibleStandardActivityPayout = standardActivityPool / eligibleStandardActivityPlayers`}
+            </pre>
+          </Code>
 
           <SubTitle>Open Leaderboard Payout</SubTitle>
           <P>
