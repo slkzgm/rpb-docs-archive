@@ -17,7 +17,7 @@ export const meta = {
   id: "season-5",
   number: 5,
   title: "Season 5",
-  subtitle: "Score-weighted payouts, bakery governance, jobs, and shared upgrades",
+  subtitle: "Score-weighted payouts, bakery governance, seasonal jobs, and shared upgrades",
   status: "upcoming",
   sections: [
     { id: "s5-overview", title: "Overview", icon: "🍞" },
@@ -49,7 +49,15 @@ const changelog = [
   },
   {
     type: "added",
-    description: "Players choose a seasonal job with XP, levels, and role-specific perks",
+    description: "Players choose one player job after creating or joining a bakery from three random options",
+  },
+  {
+    type: "added",
+    description: "A new Jobs store tab lets players buy and activate a specific job from the full pool for a large cookie cost",
+  },
+  {
+    type: "changed",
+    description: "Only one player job can be active at a time; activating a new job replaces the old one after confirmation",
   },
   {
     type: "added",
@@ -214,153 +222,132 @@ const joinFlowSteps = [
 const jobLoopSteps = [
   {
     step: "1",
-    title: "Pick a job at signup",
+    title: "Create or join a bakery",
     detail:
-      "Each player chooses Baker, Saboteur, or Quartermaster for the season.",
+      "Immediately after bakery entry, the player is shown three jobs randomly selected from the available pool.",
   },
   {
     step: "2",
-    title: "Earn job XP by playing",
+    title: "Choose one personal job",
     detail:
-      "All meaningful actions can grant XP, but specialization actions grant bonus XP.",
+      "The selected job becomes that user's active personal advantage for the bakery.",
   },
   {
     step: "3",
-    title: "Level through a short seasonal track",
+    title: "Play with one active job",
     detail:
-      "Players start at Job Level 1 and work up to Level 5 across the season.",
+      "Only one job can be active at a time, so each user makes a meaningful tradeoff instead of stacking every perk.",
   },
   {
     step: "4",
-    title: "Unlock modest role perks",
+    title: "Buy a specific job later",
     detail:
-      "Each level adds a small role-specific edge without overpowering the core game.",
+      "A new Jobs tab in the store lets late-game players spend a large number of cookies to pick from the full job pool.",
   },
   {
     step: "5",
-    title: "Feed back into bakery play",
+    title: "Confirm replacement",
     detail:
-      "Jobs are meant to reinforce bakery quests, upgrades, and team coordination rather than remain isolated personal stats.",
+      "Activating a purchased job asks the player to confirm that the previous active job will be cleared.",
+  },
+];
+
+const jobRuleRows = [
+  {
+    rule: "Initial roll",
+    behavior: "Three random jobs per user after creating or joining a bakery",
+    intent: "Makes early personal choices impactful without making every bakery composition identical",
+  },
+  {
+    rule: "Active limit",
+    behavior: "One active job per player",
+    intent: "Keeps the system strategic and prevents passive perk stacking",
+  },
+  {
+    rule: "Store purchase",
+    behavior: "Players can buy a specific job from the full pool for a large cookie cost",
+    intent: "Creates a late-game optimization path and a meaningful currency sink",
+  },
+  {
+    rule: "Repeat purchase scaling",
+    behavior: "Job price can increase each time a player buys another job",
+    intent: "Discourages cheap churn while still allowing committed players to chase the best fit",
+  },
+  {
+    rule: "Replacement prompt",
+    behavior: "Buying or activating a new job clears the previous active job after confirmation",
+    intent: "Makes the tradeoff explicit before the player commits",
   },
 ];
 
 const jobSummaryRows = [
   {
-    job: "Baker",
-    xp: "Bonus XP from baking",
-    identity: "Throughput specialist",
-    focus: "Push windows, production efficiency, and stability under pressure",
+    name: "Sweeper",
+    effect: "Free Cleanup Crew boost every X hours",
+    category: "Defense",
   },
   {
-    job: "Saboteur",
-    xp: "Bonus XP from successful rugs",
-    identity: "Parity-focused attacker",
-    focus: "Efficient rivalry pressure with better outcomes on real fights",
+    name: "Perfectionist",
+    effect: "Bake at X times the regular rate",
+    category: "Production",
   },
   {
-    job: "Quartermaster",
-    xp: "Bonus XP from boosts and cleanup",
-    identity: "Support and recovery specialist",
-    focus: "Cheaper setup, longer boosts, and better cleanup-driven stabilization",
-  },
-];
-
-const bakerLevels = [
-  {
-    level: "1",
-    upgrade: "Apprentice Baker",
-    effect: "+5% baked output on your bake actions",
-    note: "Simple, always-on starting bonus.",
+    name: "Lucky",
+    effect: "+X% chance of hitting a boost",
+    category: "Boosts",
   },
   {
-    level: "2",
-    upgrade: "Timed Batches",
-    effect: "Production boosts affecting your bake actions are 10% stronger",
-    note: "Example: an effective +20% becomes +22%.",
+    name: "Evil",
+    effect: "+X% chance of hitting a rug",
+    category: "Rugs",
   },
   {
-    level: "3",
-    upgrade: "Steady Hands",
-    effect: "+5% baked output on your bake actions, 10% total with Level 1",
-    note: "This is the core throughput step.",
+    name: "Trailblazer",
+    effect: "Can activate 1 extra boost if the bakery is already at max boosts",
+    category: "Boosts",
   },
   {
-    level: "4",
-    upgrade: "Extended Proof",
-    effect: "Production boosts affecting your bake actions last 15% longer",
-    note: "Best during coordinated push windows.",
+    name: "Booster",
+    effect: "Boosts cost X% less",
+    category: "Boosts",
   },
   {
-    level: "5",
-    upgrade: "Unshaken Output",
-    effect: "Active rugs reduce your bake output less while active",
-    note: "Capstone concept is clear; exact numeric reduction is still WIP.",
+    name: "Saboteur",
+    effect: "Rugs cost X% less",
+    category: "Rugs",
+  },
+  {
+    name: "Guardian",
+    effect: "Rugs against the bakery last X% less time",
+    category: "Defense",
   },
 ];
 
-const saboteurLevels = [
+const jobStoreRows = [
   {
-    level: "1",
-    upgrade: "Cheap Shot",
-    effect: "Rugs you submit against parity targets cost 8% less",
-    note: "Immediately rewards real fights instead of low-value bullying.",
+    area: "Store placement",
+    detail: "Add a Jobs tab to the existing store",
+    outcome: "Players know this is part of the core economy, not a separate side menu",
   },
   {
-    level: "2",
-    upgrade: "Targeting Notes",
-    effect: "Rugs you submit against parity targets gain +4 percentage points success chance",
-    note: "Example: 60% becomes 64%.",
+    area: "Catalog",
+    detail: "Show all available jobs for direct purchase",
+    outcome: "Players can optimize for the job that best fits their bakery plan",
   },
   {
-    level: "3",
-    upgrade: "Sharpened Edge",
-    effect: "Successful rugs you apply against parity targets have 10% stronger final effect",
-    note: "Applies after base rug calculation while still respecting parity and congestion systems.",
+    area: "Cost",
+    detail: "Charge an expensive cookie price, with optional price increases after each purchase",
+    outcome: "Creates a strong currency sink and makes repeated swapping costly",
   },
   {
-    level: "4",
-    upgrade: "Salvage the Attempt",
-    effect: "Failed rugs refund 20% of their cookie cost",
-    note: "Encourages real pressure instead of waiting forever for perfect spots.",
+    area: "Activation",
+    detail: "Buying a new job activates it and clears the old active job",
+    outcome: "The player always has exactly one active job",
   },
   {
-    level: "5",
-    upgrade: "Relentless Pressure",
-    effect: "When your rug succeeds against a parity target, that rug's cooldown is reduced by 25%",
-    note: "Capstone improves tempo without bypassing the anti-spam systems.",
-  },
-];
-
-const quartermasterLevels = [
-  {
-    level: "1",
-    upgrade: "Discount Stock",
-    effect: "Boosts you submit cost 8% less",
-    note: "Immediate proactive value for support-oriented play.",
-  },
-  {
-    level: "2",
-    upgrade: "Smooth Deployment",
-    effect: "Boosts you submit gain +4 percentage points success chance",
-    note: "Example: an 80% boost becomes 84%.",
-  },
-  {
-    level: "3",
-    upgrade: "Fast Cleanup",
-    effect: "Cleanup actions you submit cost 12% less",
-    note: "The first clearly defensive recovery node.",
-  },
-  {
-    level: "4",
-    upgrade: "Long Shelf Life",
-    effect: "Boosts you submit last 20% longer",
-    note: "Makes Quartermaster the best role for extracting value from boost windows.",
-  },
-  {
-    level: "5",
-    upgrade: "Stabilization Window",
-    effect: "When you successfully clean up, the target gains 5 minutes of 15% reduced incoming rug effect",
-    note: "Strong recovery capstone without turning cleanup into a total reset button.",
+    area: "Confirmation",
+    detail: "Prompt before replacing the currently active job",
+    outcome: "Prevents accidental loss of a valuable existing job",
   },
 ];
 
@@ -430,7 +417,7 @@ const upgradeRows = [
   },
   {
     name: "Operations Desk",
-    effect: "+10% epoch point gain from objectives, +5% job XP gain",
+    effect: "+10% epoch point gain from objectives, +5% job purchase discount",
     actions: "400 qualifying non-bake actions",
     cookies: "140,000 cookies",
     contributors: "15",
@@ -448,12 +435,12 @@ export default function Season5({ activeSection }) {
             but with stronger governance and clearer long-term progression. The
             season focuses on five major buckets: score-based payouts,
             persistent rugs and parity systems, controlled bakery admission,
-            player jobs, and shared bakery upgrades.
+            seasonal jobs, and shared bakery upgrades.
           </P>
           <P>
             The design goal is to make group play feel more intentional.
-            Leaders get better access control, players get a clearer role inside
-            the bakery, and bakeries as a whole get a collaborative progression
+            Leaders get better access control, players get personal job
+            advantages, and bakeries as a whole get a collaborative progression
             track that lasts for the season.
           </P>
           <div
@@ -466,8 +453,8 @@ export default function Season5({ activeSection }) {
           >
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
-            <StatCard label="Activity Pool" value="25%" sub="active player recovery pool" />
-            <StatCard label="Jobs" value="3" sub="Baker, Saboteur, Quartermaster" />
+            <StatCard label="Recovery Pool" value="25%" sub="active player recovery pool" />
+            <StatCard label="Job Choices" value="3" sub="random options on entry" />
             <StatCard label="Shared Upgrades" value="5" sub="permanent bakery-wide unlocks" />
           </div>
 
@@ -503,7 +490,7 @@ export default function Season5({ activeSection }) {
             <FeatureCard
               title="Player Jobs"
               accent="#e5719a"
-              description="Each player chooses a role identity with XP, levels, and role-specific bonuses across the season."
+              description="Each player selects one active job, either from three random entry options or later by paying for a specific store job."
             />
           </div>
 
@@ -910,24 +897,25 @@ score_scaler(day) = 1 + (0.05 * day)`}
         <>
           <SectionTitle>Player Jobs</SectionTitle>
           <P>
-            Player Jobs are a personal progression layer on top of the core
-            bakery game. A job gives each player a clear playstyle identity and
-            a short personal upgrade path that unfolds across the season.
+            Player Jobs are a personal advantage layer on top of the core
+            bakery game. Right after a user creates or joins a bakery, they
+            choose one job from three random options pulled from the available
+            pool.
           </P>
           <P>
-            The intended result is not a hard class system. Jobs should shape
-            behavior, create better team coordination, and reward specialization
-            without overpowering the core bakery loop.
+            The intended result is to make individual choices matter, make each
+            bakery composition more unique, and add another strategic layer
+            besides boosts and rugs. Jobs are also a late-game cookie sink
+            because players can pay a large amount to buy the exact job they
+            want from the store.
           </P>
 
-          <Callout type="tip" title="Current draft shape">
-            This draft uses a five-level job track with role-specific perks.
-            The exact placement of the first passive versus an XP-only starting
-            level is still WIP, but the role identities and progression goals
-            are already clear enough to document.
+          <Callout type="tip" title="Current tuning placeholder">
+            Job values use X as a placeholder until exact percentages, timers,
+            and prices are tuned. The structure is one active job per player.
           </Callout>
 
-          <SubTitle>Seasonal Job Loop</SubTitle>
+          <SubTitle>Job Choice Loop</SubTitle>
           <div
             style={{
               display: "grid",
@@ -946,54 +934,83 @@ score_scaler(day) = 1 + (0.05 * day)`}
             ))}
           </div>
 
-          <SubTitle>Job Identity</SubTitle>
+          <SubTitle>Core Rules</SubTitle>
           <TableWrapper>
             <thead>
               <tr>
-                <Th>Job</Th>
-                <Th>Specialization XP</Th>
-                <Th>Identity</Th>
-                <Th>Team Value</Th>
+                <Th>Rule</Th>
+                <Th>Behavior</Th>
+                <Th>Design Intent</Th>
               </tr>
             </thead>
             <tbody>
-              {jobSummaryRows.map((row) => (
-                <tr key={row.job}>
-                  <Td highlight>{row.job}</Td>
-                  <Td>{row.xp}</Td>
-                  <Td>{row.identity}</Td>
-                  <Td>{row.focus}</Td>
+              {jobRuleRows.map((row) => (
+                <tr key={row.rule}>
+                  <Td highlight>{row.rule}</Td>
+                  <Td>{row.behavior}</Td>
+                  <Td>{row.intent}</Td>
                 </tr>
               ))}
             </tbody>
           </TableWrapper>
 
-          <JobLevelTable
-            title="Baker"
-            accent="#35b0e4"
-            summary="At max level, Baker should be the strongest raw producer, best at push windows, and more stable under pressure."
-            rows={bakerLevels}
-          />
+          <SubTitle>Example Job Pool</SubTitle>
+          <TableWrapper>
+            <thead>
+              <tr>
+                <Th>Job</Th>
+                <Th>Effect</Th>
+                <Th>Category</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {jobSummaryRows.map((row) => (
+                <tr key={row.name}>
+                  <Td highlight>{row.name}</Td>
+                  <Td>{row.effect}</Td>
+                  <Td>{row.category}</Td>
+                </tr>
+              ))}
+            </tbody>
+          </TableWrapper>
 
-          <JobLevelTable
-            title="Saboteur"
-            accent="#e5719a"
-            summary="At max level, Saboteur should be more efficient at attacking real rivals, more reliable, and slightly stronger on successful rugs."
-            rows={saboteurLevels}
-          />
+          <SubTitle>Jobs Store Tab</SubTitle>
+          <P>
+            The existing store should add a Jobs tab. This gives players a way
+            to grind toward a specific job instead of creating alternate
+            accounts to hunt for the perfect random opening roll.
+          </P>
+          <TableWrapper>
+            <thead>
+              <tr>
+                <Th>Area</Th>
+                <Th>Detail</Th>
+                <Th>Outcome</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {jobStoreRows.map((row) => (
+                <tr key={row.area}>
+                  <Td highlight>{row.area}</Td>
+                  <Td>{row.detail}</Td>
+                  <Td>{row.outcome}</Td>
+                </tr>
+              ))}
+            </tbody>
+          </TableWrapper>
 
-          <JobLevelTable
-            title="Quartermaster"
-            accent="#DC8360"
-            summary="At max level, Quartermaster should be the best at boost efficiency, low-friction recovery, and keeping the bakery active through pressure."
-            rows={quartermasterLevels}
-          />
+          <SubTitle>Member Visibility</SubTitle>
+          <P>
+            Active jobs should be visible on bakery member lists and related
+            join-review surfaces. This lets founders and managers evaluate
+            applicants and current members based on the job they bring to the
+            bakery, not only their raw activity.
+          </P>
 
-          <Callout type="info" title="Jobs should feed bakery play">
-            The strongest version of this system is not a private stat tree. Job
-            actions should also reinforce bakery quests, bakery upgrades, and
-            team coordination so that each role feels like a contribution to the
-            bakery rather than a solo side system.
+          <Callout type="info" title="Jobs should shape bakery identity">
+            The strongest version of this system is not a private stat bonus.
+            Job distribution should influence bakery composition, join
+            decisions, boost planning, rug strategy, and defensive coverage.
           </Callout>
         </>
       )}
@@ -1242,52 +1259,6 @@ function StepCard({ step, title, detail }) {
         {detail}
       </div>
     </div>
-  );
-}
-
-function JobLevelTable({ title, accent, summary, rows }) {
-  return (
-    <>
-      <SubTitle>{title}</SubTitle>
-      <div style={{ marginBottom: 12 }}>
-        <Badge variant="info">WIP</Badge>
-      </div>
-      <TableWrapper>
-        <thead>
-          <tr>
-            <Th>Level</Th>
-            <Th>Upgrade</Th>
-            <Th>Effect</Th>
-            <Th>Design Intent</Th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((row) => (
-            <tr key={`${title}-${row.level}`}>
-              <Td align="right" highlight>
-                {row.level}
-              </Td>
-              <Td highlight>{row.upgrade}</Td>
-              <Td>{row.effect}</Td>
-              <Td>{row.note}</Td>
-            </tr>
-          ))}
-        </tbody>
-      </TableWrapper>
-      <div
-        style={{
-          background: `linear-gradient(135deg, ${accent}22, rgba(255,255,255,0.9))`,
-          border: `1px solid ${accent}`,
-          borderRadius: "16px",
-          padding: "14px 16px",
-          marginBottom: 20,
-        }}
-      >
-        <div style={{ fontSize: "13px", color: "#5f5f5f", lineHeight: 1.6 }}>
-          {summary}
-        </div>
-      </div>
-    </>
   );
 }
 
