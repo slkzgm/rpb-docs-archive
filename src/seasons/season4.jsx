@@ -18,7 +18,7 @@ export const meta = {
   number: 4,
   title: "Season 4",
   subtitle: "Upcoming divisions, score-based rankings, and sharper rug scaling",
-  status: "upcoming",
+  status: "active",
   sections: [
     { id: "s4-overview", title: "Overview", icon: "🍪" },
     { id: "s4-payouts", title: "Divisions, Payouts & Score", icon: "🏆" },
@@ -58,7 +58,8 @@ const changelog = [
   },
   {
     type: "changed",
-    description: "Payouts are split between Standard leaderboard, Standard activity, and Open leaderboard",
+    description:
+      "Payouts are split between Standard leaderboard, Standard activity, and Open leaderboard",
   },
 ];
 
@@ -69,7 +70,7 @@ const standardLeaderboardRows = [
   { place: "4-10", share: "3.2% each" },
   { place: "11-25", share: "1.6% each" },
   { place: "26-50", share: "0.6% each" },
-  { place: "51-100", share: "0.28% each" },
+  { place: "51-100", share: "0.292% each" },
 ];
 
 const standardActivityRows = [
@@ -90,30 +91,115 @@ const openLeaderboardRows = [
   { place: "9", share: "2.7%" },
   { place: "10", share: "2.4%" },
   { place: "11-25", share: "2.24% each" },
-  { place: "26-50", share: "0.625% each" },
+  { place: "26-50", share: "0.512% each" },
 ];
 
 const matchupRows = [
-  { lowerBound: 0, label: "<20%", multiplier: "2.00x", interpretation: "Very small bakery attacking far up" },
-  { lowerBound: 20, label: "20%+", multiplier: "1.70x", interpretation: "Still punching up hard" },
-  { lowerBound: 35, label: "35%+", multiplier: "1.40x", interpretation: "Meaningful underdog discount" },
-  { lowerBound: 50, label: "50%+", multiplier: "1.15x", interpretation: "Moderate punch-up" },
-  { lowerBound: 70, label: "70%+", multiplier: "1.00x", interpretation: "Parity starts" },
-  { lowerBound: 130, label: "130%+", multiplier: "1.00x", interpretation: "Parity ends" },
-  { lowerBound: 160, label: "160%+", multiplier: "1.20x", interpretation: "Bullying smaller targets starts costing more" },
-  { lowerBound: 200, label: "200%+", multiplier: "1.60x", interpretation: "Clear overmatch" },
-  { lowerBound: 300, label: "300%+", multiplier: "2.50x", interpretation: "Heavy favorite premium" },
-  { lowerBound: 500, label: "500%+", multiplier: "4.00x", interpretation: "Extremely lopsided matchup" },
-  { lowerBound: 800, label: "800%+", multiplier: "6.00x", interpretation: "Maximum bully premium" },
+  {
+    lowerBound: 0,
+    label: "<20%",
+    multiplier: "2.00x",
+    interpretation: "Very small bakery attacking far up",
+  },
+  {
+    lowerBound: 20,
+    label: "20%+",
+    multiplier: "1.70x",
+    interpretation: "Still punching up hard",
+  },
+  {
+    lowerBound: 35,
+    label: "35%+",
+    multiplier: "1.40x",
+    interpretation: "Meaningful underdog discount",
+  },
+  {
+    lowerBound: 50,
+    label: "50%+",
+    multiplier: "1.15x",
+    interpretation: "Moderate punch-up",
+  },
+  {
+    lowerBound: 70,
+    label: "70%+",
+    multiplier: "1.00x",
+    interpretation: "Parity starts",
+  },
+  {
+    lowerBound: 130,
+    label: "130%+",
+    multiplier: "1.00x",
+    interpretation: "Parity ends",
+  },
+  {
+    lowerBound: 160,
+    label: "160%+",
+    multiplier: "1.20x",
+    interpretation: "Bullying smaller targets starts costing more",
+  },
+  {
+    lowerBound: 200,
+    label: "200%+",
+    multiplier: "1.60x",
+    interpretation: "Clear overmatch",
+  },
+  {
+    lowerBound: 300,
+    label: "300%+",
+    multiplier: "2.50x",
+    interpretation: "Heavy favorite premium",
+  },
+  {
+    lowerBound: 500,
+    label: "500%+",
+    multiplier: "4.00x",
+    interpretation: "Extremely lopsided matchup",
+  },
+  {
+    lowerBound: 800,
+    label: "800%+",
+    multiplier: "6.00x",
+    interpretation: "Maximum bully premium",
+  },
 ];
 
 const parityRows = [
-  { lowerBound: 0, label: "<20%", scaler: "40%", interpretation: "Weakest punch-up odds" },
-  { lowerBound: 20, label: "20%+", scaler: "55%", interpretation: "Still discounted" },
-  { lowerBound: 35, label: "35%+", scaler: "70%", interpretation: "Underdog gets more live" },
-  { lowerBound: 50, label: "50%+", scaler: "85%", interpretation: "Near-parity odds" },
-  { lowerBound: 70, label: "70%+", scaler: "95%", interpretation: "Almost full listed chance" },
-  { lowerBound: 100, label: "100%+", scaler: "100%", interpretation: "Full listed rug chance" },
+  {
+    lowerBound: 0,
+    label: "<20%",
+    scaler: "40%",
+    interpretation: "Weakest punch-up odds",
+  },
+  {
+    lowerBound: 20,
+    label: "20%+",
+    scaler: "55%",
+    interpretation: "Still discounted",
+  },
+  {
+    lowerBound: 35,
+    label: "35%+",
+    scaler: "70%",
+    interpretation: "Underdog gets more live",
+  },
+  {
+    lowerBound: 50,
+    label: "50%+",
+    scaler: "85%",
+    interpretation: "Near-parity odds",
+  },
+  {
+    lowerBound: 70,
+    label: "70%+",
+    scaler: "95%",
+    interpretation: "Almost full listed chance",
+  },
+  {
+    lowerBound: 100,
+    label: "100%+",
+    scaler: "100%",
+    interpretation: "Full listed rug chance",
+  },
 ];
 
 const matchupBreakpoints = matchupRows.map((row) => ({
@@ -131,10 +217,25 @@ const scoreScalerCurve = Array.from({ length: 8 }, (_, day) => ({
   y: (1 + day * 0.05) * 100,
 }));
 
+function pickChartTicks(values, maxTicks = 7) {
+  const uniqueValues = [...new Set(values)];
+  if (uniqueValues.length <= maxTicks) return uniqueValues;
+
+  const lastIndex = uniqueValues.length - 1;
+  return Array.from({ length: maxTicks }, (_, index) => {
+    const valueIndex = Math.round((index / (maxTicks - 1)) * lastIndex);
+    return uniqueValues[valueIndex];
+  });
+}
+
 const scoreScalerMaxX = Math.max(...scoreScalerCurve.map((point) => point.x));
 const scoreScalerMaxY = Math.max(...scoreScalerCurve.map((point) => point.y));
-const scoreScalerXTicks = [...new Set(scoreScalerCurve.map((point) => point.x))];
-const scoreScalerYTicks = [...new Set(scoreScalerCurve.map((point) => point.y))];
+const scoreScalerXTicks = [
+  ...new Set(scoreScalerCurve.map((point) => point.x)),
+];
+const scoreScalerYTicks = [
+  ...new Set(scoreScalerCurve.map((point) => point.y)),
+];
 
 const scoreExamples = [
   { day: "Day 0", scaler: "1.00x", scorePerCookie: "1.00 score" },
@@ -233,7 +334,11 @@ export default function Season4({ activeSection }) {
               sub="bake tx per 20 blocks"
             />
             <StatCard label="Open Cap" value="1 / 1" sub="bake tx per block" />
-            <StatCard label="Score Growth" value="+5%" sub="per day, linearly" />
+            <StatCard
+              label="Score Growth"
+              value="+5%"
+              sub="per day, linearly"
+            />
             <StatCard label="Divisions" value="2" sub="Standard and Open" />
           </div>
           <SubTitle>Changelog</SubTitle>
@@ -371,7 +476,7 @@ export default function Season4({ activeSection }) {
           </P>
           <Code>
             <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-{`score = cookiesBaked * scoreScaler
+              {`score = cookiesBaked * scoreScaler
 
 scoreScaler(day) = 1 + (0.05 * day)`}
             </pre>
@@ -507,22 +612,25 @@ scoreScaler(day) = 1 + (0.05 * day)`}
             yLabel="Cost multiplier"
             maxX={900}
             maxY={650}
-            xTicks={[0, 20, 35, 50, 70, 100, 130, 160, 200, 300, 500, 800]}
+            xTicks={[0, 50, 100, 200, 300, 500, 800]}
             yTicks={[100, 200, 300, 400, 500, 600]}
             color="#e5719a"
             step
-            points={matchupBreakpoints.map((row) => ({ x: row.x, y: row.y * 100 }))}
+            points={matchupBreakpoints.map((row) => ({
+              x: row.x,
+              y: row.y * 100,
+            }))}
             formatX={(value) => `${value}%`}
             formatY={(value) => `${(value / 100).toFixed(2)}x`}
           />
 
           <SubTitle>Rug Parity Scaling</SubTitle>
           <P>
-            Parity scaling changes <strong>rug chance to land</strong>. Season
-            4 softens the penalty curve compared with previous underdog-only
+            Parity scaling changes <strong>rug chance to land</strong>. Season 4
+            softens the penalty curve compared with previous underdog-only
             models. Very weak attackers still lose substantial odds, but chance
-            now ramps back to full more gradually between 20% and 100%
-            relative strength.
+            now ramps back to full more gradually between 20% and 100% relative
+            strength.
           </P>
           <TableWrapper>
             <thead>
@@ -605,10 +713,7 @@ function getCongestionMultiplier(minutesSinceLastRug) {
     0,
     Math.min(CONGESTION_WINDOW_SECONDS, minutesSinceLastRug * 60),
   );
-  return (
-    1 +
-    (1 - (seconds / CONGESTION_WINDOW_SECONDS) ** CONGESTION_EXPONENT)
-  );
+  return 1 + (1 - (seconds / CONGESTION_WINDOW_SECONDS) ** CONGESTION_EXPONENT);
 }
 
 function getBreakpointValue(relativeStrengthPercent, rows) {
@@ -700,9 +805,7 @@ function CostCalculator({ defaultCookiesBaked, seasonStarted }) {
   const parityScaler = getParityScalerFromRelativeStrength(relativeStrength);
   const congestionMultiplier = getCongestionMultiplier(minutesSinceLastRug);
   const bakeCapLabel =
-    division === "standard"
-      ? "1 bake tx / 20 blocks"
-      : "1 bake tx / block";
+    division === "standard" ? "1 bake tx / 20 blocks" : "1 bake tx / block";
 
   return (
     <>
@@ -798,35 +901,39 @@ function CostCalculator({ defaultCookiesBaked, seasonStarted }) {
             max="1000"
             step="1"
             onChange={(e) =>
-              setRelativeStrength(Math.max(0, Math.min(1000, Number(e.target.value))))
+              setRelativeStrength(
+                Math.max(0, Math.min(1000, Number(e.target.value))),
+              )
             }
             style={inputStyle}
           />
           <div
             style={{ display: "flex", gap: 6, marginTop: 8, flexWrap: "wrap" }}
           >
-            {[20, 35, 50, 70, 100, 130, 160, 200, 300, 500, 800].map((value) => (
-              <button
-                key={value}
-                onClick={() => setRelativeStrength(value)}
-                style={{
-                  padding: "4px 10px",
-                  border: "1px solid",
-                  borderColor:
-                    relativeStrength === value ? "#e5719a" : "#e8e4e0",
-                  borderRadius: "70px",
-                  background:
-                    relativeStrength === value ? "#fce7ef" : "#ffffff",
-                  color: relativeStrength === value ? "#c03d6d" : "#7a726b",
-                  fontSize: "12px",
-                  fontWeight: 600,
-                  cursor: "pointer",
-                  fontFamily: "inherit",
-                }}
-              >
-                {value}%
-              </button>
-            ))}
+            {[20, 35, 50, 70, 100, 130, 160, 200, 300, 500, 800].map(
+              (value) => (
+                <button
+                  key={value}
+                  onClick={() => setRelativeStrength(value)}
+                  style={{
+                    padding: "4px 10px",
+                    border: "1px solid",
+                    borderColor:
+                      relativeStrength === value ? "#e5719a" : "#e8e4e0",
+                    borderRadius: "70px",
+                    background:
+                      relativeStrength === value ? "#fce7ef" : "#ffffff",
+                    color: relativeStrength === value ? "#c03d6d" : "#7a726b",
+                    fontSize: "12px",
+                    fontWeight: 600,
+                    cursor: "pointer",
+                    fontFamily: "inherit",
+                  }}
+                >
+                  {value}%
+                </button>
+              ),
+            )}
           </div>
           <input
             type="range"
@@ -986,12 +1093,16 @@ function CostCalculator({ defaultCookiesBaked, seasonStarted }) {
                 marginBottom: 8,
               }}
             >
-              <div style={{ fontSize: "15px", fontWeight: 700, color: "#484646" }}>
+              <div
+                style={{ fontSize: "15px", fontWeight: 700, color: "#484646" }}
+              >
                 {action.name}
               </div>
               <Badge variant="danger">rug</Badge>
             </div>
-            <div style={{ fontSize: "12px", color: "#9a918a", marginBottom: 12 }}>
+            <div
+              style={{ fontSize: "12px", color: "#9a918a", marginBottom: 12 }}
+            >
               Base cost {action.baseCost.toFixed(2)}. Current selected price:{" "}
               {formatCookieCost(
                 getActionCost(action, supply, matchup, minutesSinceLastRug),
@@ -1038,7 +1149,12 @@ function CostCalculator({ defaultCookiesBaked, seasonStarted }) {
                   label: `Selected ${relativeStrength.toFixed(0)}%`,
                   color: getMatchupColor(matchup),
                   valueAt: (cookies) =>
-                    getActionCost(action, cookies, matchup, minutesSinceLastRug),
+                    getActionCost(
+                      action,
+                      cookies,
+                      matchup,
+                      minutesSinceLastRug,
+                    ),
                   currentValue: getActionCost(
                     action,
                     supply,
@@ -1266,8 +1382,22 @@ function PriceChart({ lines, currentX, maxX, compact = false, area }) {
         {area && (
           <>
             <path d={areaPath} fill={area.color} fillOpacity="0.16" />
-            <path d={buildPath(area.lowAt)} fill="none" stroke={area.color} strokeOpacity="0.65" strokeWidth="2" strokeDasharray="6 6" />
-            <path d={buildPath(area.highAt)} fill="none" stroke={area.color} strokeOpacity="0.65" strokeWidth="2" strokeDasharray="6 6" />
+            <path
+              d={buildPath(area.lowAt)}
+              fill="none"
+              stroke={area.color}
+              strokeOpacity="0.65"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
+            <path
+              d={buildPath(area.highAt)}
+              fill="none"
+              stroke={area.color}
+              strokeOpacity="0.65"
+              strokeWidth="2"
+              strokeDasharray="6 6"
+            />
           </>
         )}
 
@@ -1310,17 +1440,46 @@ function PriceChart({ lines, currentX, maxX, compact = false, area }) {
         </div>
         <div style={{ display: "flex", gap: 14, flexWrap: "wrap" }}>
           {area && (
-            <div style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "12px", color: "#5f5f5f" }}>
-              <span style={{ width: 16, height: 10, background: area.color, opacity: 0.18, borderRadius: 999 }} />
+            <div
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: "12px",
+                color: "#5f5f5f",
+              }}
+            >
+              <span
+                style={{
+                  width: 16,
+                  height: 10,
+                  background: area.color,
+                  opacity: 0.18,
+                  borderRadius: 999,
+                }}
+              />
               {area.label} ({area.lowLabel} to {area.highLabel})
             </div>
           )}
           {lines.map((line) => (
             <div
               key={line.label}
-              style={{ display: "flex", alignItems: "center", gap: 6, fontSize: "12px", color: "#5f5f5f" }}
+              style={{
+                display: "flex",
+                alignItems: "center",
+                gap: 6,
+                fontSize: "12px",
+                color: "#5f5f5f",
+              }}
             >
-              <span style={{ width: 16, height: 3, background: line.color, borderRadius: 999 }} />
+              <span
+                style={{
+                  width: 16,
+                  height: 3,
+                  background: line.color,
+                  borderRadius: 999,
+                }}
+              />
               {line.label}
             </div>
           ))}
