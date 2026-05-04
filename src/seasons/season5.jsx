@@ -1049,9 +1049,15 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <P>
             Upgrade requirements scale by committed bakery size. A committed
             member is a player who has been in the bakery for at least 24 hours
-            and has completed at least 10 qualifying actions during the season.
-            This keeps upgrade targets tied to players who are actually part of
-            the bakery's push.
+            after baking starts and has completed at least 10 qualifying actions
+            for that bakery after baking starts. Formation time does not count
+            toward the 24-hour requirement.
+          </P>
+          <P>
+            Upgrade progress can start once baking starts, but only committed
+            members count toward size bands, unique contributor requirements,
+            and per-player cookie caps. This keeps upgrade targets tied to
+            players who are actually part of the bakery's seasonal push.
           </P>
           <TableWrapper>
             <thead>
@@ -1099,7 +1105,18 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SubTitle>Final Scaling Formula</SubTitle>
           <Code>
             <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-{`final_action_goal =
+{`committed_at =
+  max(member_joined_bakery_at, baking_start_at) + 24 hours
+
+committed_member =
+  now >= committed_at
+  and qualifying_actions_after_baking_start >= 10
+
+upgrade_size_band =
+  highest committed-member size band reached
+  while the upgrade is incomplete
+
+final_action_goal =
   round(base_action_goal * size_multiplier * unlock_multiplier)
 
 final_cookie_goal =
@@ -1113,23 +1130,22 @@ final_unique_contributors =
             </pre>
           </Code>
 
-          <SubTitle>Locked Size Bands</SubTitle>
+          <SubTitle>Ratcheting Size Bands</SubTitle>
           <P>
-            Upgrade scaling uses the bakery's highest committed-member size band
-            reached during the season, not only the current live member count.
-            Once an upgrade receives its first contribution, that upgrade's size
-            band is locked.
+            Upgrade targets are not locked by the first contribution. While an
+            upgrade is incomplete, its requirements use the highest committed-
+            member size band the bakery has reached since baking opened.
           </P>
           <P>
-            Size bands can increase later in the season if the bakery grows into
-            a higher committed-member band, but they never decrease for the
-            season. Members who joined in the last 24 hours do not count toward
-            unique contributor requirements yet.
+            If the bakery grows from 10 committed members to 25 or 50 committed
+            members before an upgrade unlocks, that incomplete upgrade's targets
+            increase to the new band. Targets never decrease while incomplete.
+            Once an upgrade unlocks, its completed target is final.
           </P>
-          <Callout type="warning" title="Locked Targets">
-            Start an upgrade when your bakery is ready to commit to it. The
-            first contribution locks that upgrade's size band, so the whole
-            team can see the target it is working toward.
+          <Callout type="warning" title="Ratcheting Targets">
+            A small bakery cannot freeze low upgrade targets by contributing
+            early and then adding many members later. Growth can raise
+            incomplete upgrade requirements, but it cannot lower them.
           </Callout>
 
           <SubTitle>Shared Upgrade Set</SubTitle>
