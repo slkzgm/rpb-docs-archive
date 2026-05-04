@@ -71,6 +71,14 @@ const changelog = [
     type: "changed",
     description: "Bakery size cap increases to 50 members",
   },
+  {
+    type: "added",
+    description: "Team formation opens before baking so bakeries can organize before scoring starts",
+  },
+  {
+    type: "changed",
+    description: "Once baking opens, bakeries can bake every 5 blocks",
+  },
   ...(SHOW_SEASON5_PLAYER_SKILLS ? playerSkillsChangelogEntries : []),
   {
     type: "added",
@@ -157,14 +165,14 @@ const governanceFeatures = [
   {
     label: "Request to Join",
     detail:
-      "The leader can enable request-based bakery entry during creation, then toggle it on or off later in bakery settings.",
+      "The leader can require approval before new players enter, then adjust that setting later from bakery settings.",
     accent: "#35b0e4",
     background: "rgba(53,176,228,0.10)",
   },
   {
     label: "Optional Password",
     detail:
-      "Request flow can be paired with a bakery password to add another layer of security before approval.",
+      "Passwords can still be used, but pairing them with request review helps if a password is shared too widely.",
     accent: "#e5719a",
     background: "rgba(229,113,154,0.10)",
   },
@@ -178,7 +186,7 @@ const governanceFeatures = [
   {
     label: "Delegated Review",
     detail:
-      "Bakery roles let leaders assign trusted members to help manage join requests without handing over full leadership.",
+      "Bakery roles let leaders assign trusted members to help review pending requests without handing over full leadership.",
     accent: "#8b5cf6",
     background: "rgba(139,92,246,0.10)",
   },
@@ -338,28 +346,22 @@ const skillSummaryRows = [
 
 const sizeScalingRows = [
   {
-    members: "1-10",
+    members: "1-10 committed members",
     multiplier: "0.8x",
     cookieCap: "10% of cookie goal",
     bonus: "+0",
   },
   {
-    members: "11-25",
+    members: "11-25 committed members",
     multiplier: "1.0x",
     cookieCap: "7.5% of cookie goal",
     bonus: "+2",
   },
   {
-    members: "26-50",
+    members: "26-50 committed members",
     multiplier: "1.3x",
     cookieCap: "5% of cookie goal",
     bonus: "+4",
-  },
-  {
-    members: "51+",
-    multiplier: "1.6x",
-    cookieCap: "4% of cookie goal",
-    bonus: "+6",
   },
 ];
 
@@ -402,9 +404,7 @@ const upgradeRows = [
   },
   {
     name: "Operations Desk",
-    effect: SHOW_SEASON5_PLAYER_SKILLS
-      ? "+10% epoch point gain from objectives, +5% skill purchase discount"
-      : "+10% epoch point gain from objectives",
+    effect: "+10% epoch point gain from objectives, +5% class XP gain",
     actions: "400 qualifying non-bake actions",
     cookies: "140,000 cookies",
     contributors: "15",
@@ -431,6 +431,12 @@ export default function Season5({ activeSection }) {
             better access control, members get clearer ways to contribute, and
             bakeries share progression that lasts for the season.
           </P>
+          <Callout type="info" title="Formation Window">
+            Team formation opens Wednesday. During that window, players can
+            create bakeries and join bakeries, but baking is not live yet.
+            Baking starts Thursday so teams have time to organize before score
+            starts moving.
+          </Callout>
           <div
             style={{
               display: "flex",
@@ -442,6 +448,7 @@ export default function Season5({ activeSection }) {
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
             <StatCard label="Activity Pool" value="25%" sub="active player pool" />
+            <StatCard label="Baking Cadence" value="5 blocks" sub="once baking opens" />
             {SHOW_SEASON5_PLAYER_SKILLS && (
               <StatCard label="Skill Choices" value="3" sub="random options on entry" />
             )}
@@ -470,12 +477,17 @@ export default function Season5({ activeSection }) {
             <FeatureCard
               title="Bakery Governance"
               accent="#35b0e4"
-              description="Request-based entry, optional passwords, and delegated request management make larger bakeries more manageable."
+              description="Request-based entry, optional passwords, and delegated request review make larger bakeries easier to organize."
             />
             <FeatureCard
               title="Shared Upgrades"
               accent="#DC8360"
               description="Bakeries collaborate toward permanent unlocks that increase output, pressure, support, and broader seasonal coordination."
+            />
+            <FeatureCard
+              title="Formation Window"
+              accent="#f59e0b"
+              description="Bakeries can form before baking begins, giving players a fairer start across timezones."
             />
             {SHOW_SEASON5_PLAYER_SKILLS && (
               <FeatureCard
@@ -565,6 +577,12 @@ export default function Season5({ activeSection }) {
             inside top 10 bakeries. It works more like a season-long cost offset
             than a second whale leaderboard.
           </P>
+          <P>
+            Exact eligibility is based on meaningful participation, not only
+            membership in a strong bakery. Players should expect activity,
+            active days, personal score contribution, and per-player caps to all
+            matter.
+          </P>
           <div
             style={{
               display: "grid",
@@ -649,6 +667,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Staying active keeps growing score, and growing score keeps growing
             payout share.
           </Callout>
+          <Callout type="tip" title="Simple way to read it">
+            Placement Pool is the winner-upside pool for top 10 bakeries.
+            Activity Pool is the cost-offset style pool for active contributors.
+          </Callout>
         </>
       )}
 
@@ -659,6 +681,14 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Season 5 carries forward the Season 4 combat tuning. Rug cost still
             depends on matchup, rug chance still depends on parity, and recent
             rug traffic still creates a temporary congestion premium.
+          </P>
+
+          <SubTitle>Baking Cadence & Action Caps</SubTitle>
+          <P>
+            Once baking opens, each bakery can bake every <strong>5 blocks</strong>.
+            Auto-baking follows that faster cadence for players who leave it on.
+            Boost and rug stacking limits are unchanged, so the faster bake
+            window does not mean unlimited overlapping boosts or rugs.
           </P>
 
           <SubTitle>Rug Matchup Multiplier</SubTitle>
@@ -789,6 +819,11 @@ score_scaler(day) = 1 + (0.05 * day)`}
             toggled later from the bakery settings window, so bakeries can
             tighten or loosen admission rules as the season evolves.
           </P>
+          <P>
+            Request review can also sit on top of a password. That means a
+            leaked or widely shared password does not automatically let every
+            player into the bakery.
+          </P>
           <div
             style={{
               display: "grid",
@@ -846,7 +881,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SubTitle>Bakery Roles</SubTitle>
           <P>
             Leaders can designate other players to help handle bakery join
-            requests. This adds a smaller governance layer without turning
+            requests. This adds a smaller review layer without turning
             every trusted member into a full leader.
           </P>
           <TableWrapper>
@@ -873,7 +908,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SubTitle>Bakery Size</SubTitle>
           <P>
             Season 5 raises the bakery cap to <strong>50 members</strong>. That
-            larger size makes request review, delegated moderation, and
+            larger size makes request review, delegated queue review, and
             collaborative progression substantially more important.
           </P>
 
@@ -1063,14 +1098,16 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Size Scaling</SubTitle>
           <P>
-            Upgrade requirements scale by active bakery size. Active members are
-            defined as unique bakery members with at least one qualifying action
-            or cookie contribution in the last 48 hours.
+            Upgrade requirements scale by committed bakery size. A committed
+            member is a player who has been in the bakery for at least 24 hours
+            and has completed at least 10 qualifying actions during the season.
+            This keeps upgrade targets tied to players who are actually part of
+            the bakery's push.
           </P>
           <TableWrapper>
             <thead>
               <tr>
-                <Th>Active Members</Th>
+                <Th>Bakery Size Band</Th>
                 <Th align="right">Size Multiplier</Th>
                 <Th>Per-Player Cookie Cap</Th>
                 <Th align="right">Unique Contributor Bonus</Th>
@@ -1121,35 +1158,29 @@ final_cookie_goal =
 
 final_unique_contributors =
   min(
-    active_members,
+    committed_members,
     base_unique_contributors + unique_contributor_bonus
   )`}
             </pre>
           </Code>
 
-          <SubTitle>Anti-Abuse Rules</SubTitle>
+          <SubTitle>Locked Size Bands</SubTitle>
           <P>
-            Shared upgrade scaling is based on the bakery's highest
-            committed-member size band reached during the season, not only its
-            current live member count.
+            Upgrade scaling uses the bakery's highest committed-member size band
+            reached during the season, not only the current live member count.
+            Once an upgrade receives its first contribution, that upgrade's size
+            band is locked.
           </P>
           <P>
-            A committed member is a player who has been in the bakery for at
-            least 24 hours and has completed at least 10 qualifying actions
-            during the season. Once an upgrade begins receiving contributions,
-            its size band is snapshotted and locked for that specific upgrade.
+            Size bands can increase later in the season if the bakery grows into
+            a higher committed-member band, but they never decrease for the
+            season. Members who joined in the last 24 hours do not count toward
+            unique contributor requirements yet.
           </P>
-          <Callout type="warning" title="Snapshotting Matters">
-            Upgrade scaling may increase later if the bakery reaches a higher
-            committed-member band, but it never decreases during the season.
-            Members who joined in the last 24 hours do not count toward
-            unique contributor requirements.
-          </Callout>
-
-          <Callout type="info" title="Size Cap Note">
-            Season 5 bakery size is capped at 50 members. The 51+ size band only
-            applies if a special case or future cap change allows larger
-            bakeries.
+          <Callout type="warning" title="Locked Targets">
+            Start an upgrade when your bakery is ready to commit to it. The
+            first contribution locks that upgrade's size band, so the whole
+            team can see the target it is working toward.
           </Callout>
 
           <SubTitle>Shared Upgrade Set</SubTitle>
