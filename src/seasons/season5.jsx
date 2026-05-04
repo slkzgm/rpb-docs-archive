@@ -17,7 +17,7 @@ export const meta = {
   id: "season-5",
   number: 5,
   title: "Season 5",
-  subtitle: "Score-weighted payouts, bakery governance, seasonal jobs, and shared upgrades",
+  subtitle: "Score-weighted payouts, bakery governance, personal skills, and shared upgrades",
   status: "upcoming",
   sections: [
     { id: "s5-overview", title: "Overview", icon: "🍞" },
@@ -25,7 +25,7 @@ export const meta = {
     { id: "s5-combat", title: "Rugs, Parity & Caps", icon: "⚔️" },
     { id: "s5-calculator", title: "Score Calculator", icon: "🧮" },
     { id: "s5-governance", title: "Bakery Governance", icon: "🏠" },
-    { id: "s5-jobs", title: "Player Jobs", icon: "🧑‍🍳" },
+    { id: "s5-skills", title: "Player Skills", icon: "✨" },
     { id: "s5-upgrades", title: "Bakery Upgrades", icon: "⬆️" },
   ],
 };
@@ -49,15 +49,15 @@ const changelog = [
   },
   {
     type: "added",
-    description: "Players choose one player job after creating or joining a bakery from three random options",
+    description: "Players choose one personal skill after creating or joining a bakery from three random options",
   },
   {
     type: "added",
-    description: "A new Jobs store tab lets players buy and activate a specific job from the full pool for a large cookie cost",
+    description: "A new Skills store tab lets players buy and activate a specific skill from the full pool for a large cookie cost",
   },
   {
     type: "changed",
-    description: "Only one player job can be active at a time; activating a new job replaces the old one after confirmation",
+    description: "Only one personal skill can be active at a time; activating a new skill replaces the old one after confirmation",
   },
   {
     type: "added",
@@ -219,68 +219,68 @@ const joinFlowSteps = [
   },
 ];
 
-const jobLoopSteps = [
+const skillLoopSteps = [
   {
     step: "1",
     title: "Create or join a bakery",
     detail:
-      "Immediately after bakery entry, the player is shown three jobs randomly selected from the available pool.",
+      "Immediately after bakery entry, the player is shown three skills randomly selected from the available pool.",
   },
   {
     step: "2",
-    title: "Choose one personal job",
+    title: "Choose one personal skill",
     detail:
-      "The selected job becomes that user's active personal advantage for the bakery.",
+      "The selected skill becomes that user's active personal advantage for the bakery.",
   },
   {
     step: "3",
-    title: "Play with one active job",
+    title: "Play with one active skill",
     detail:
-      "Only one job can be active at a time, so each user makes a meaningful tradeoff instead of stacking every perk.",
+      "Only one skill can be active at a time, so each user makes a meaningful tradeoff instead of stacking every perk.",
   },
   {
     step: "4",
-    title: "Buy a specific job later",
+    title: "Buy a specific skill later",
     detail:
-      "A new Jobs tab in the store lets late-game players spend a large number of cookies to pick from the full job pool.",
+      "A new Skills tab in the store lets late-game players spend a large number of cookies to pick from the full skill pool.",
   },
   {
     step: "5",
     title: "Confirm replacement",
     detail:
-      "Activating a purchased job asks the player to confirm that the previous active job will be cleared.",
+      "Activating a purchased skill asks the player to confirm that the previous active skill will be cleared.",
   },
 ];
 
-const jobRuleRows = [
+const skillRuleRows = [
   {
     rule: "Initial roll",
-    behavior: "Three random jobs per user after creating or joining a bakery",
-    intent: "Makes early personal choices impactful without making every bakery composition identical",
+    behavior: "Three random skills per user after creating or joining a bakery",
+    reason: "Your first skill choice can immediately shape your bakery's mix of production, boosts, rugs, and defense",
   },
   {
     rule: "Active limit",
-    behavior: "One active job per player",
-    intent: "Keeps the system strategic and prevents passive perk stacking",
+    behavior: "One active skill per player",
+    reason: "You choose the advantage that matters most instead of stacking every perk",
   },
   {
     rule: "Store purchase",
-    behavior: "Players can buy a specific job from the full pool for a large cookie cost",
-    intent: "Creates a late-game optimization path and a meaningful currency sink",
+    behavior: "Players can buy a specific skill from the full pool for a large cookie cost",
+    reason: "Late-game players can grind toward the exact skill that best helps their bakery",
   },
   {
     rule: "Repeat purchase scaling",
-    behavior: "Job price can increase each time a player buys another job",
-    intent: "Discourages cheap churn while still allowing committed players to chase the best fit",
+    behavior: "Skill price can increase each time a player buys another skill",
+    reason: "Swapping repeatedly becomes expensive, so each purchase matters",
   },
   {
     rule: "Replacement prompt",
-    behavior: "Buying or activating a new job clears the previous active job after confirmation",
-    intent: "Makes the tradeoff explicit before the player commits",
+    behavior: "Buying or activating a new skill clears the previous active skill after confirmation",
+    reason: "You get a warning before losing your current active skill",
   },
 ];
 
-const jobSummaryRows = [
+const skillSummaryRows = [
   {
     name: "Sweeper",
     effect: "Free Cleanup Crew boost every X hours",
@@ -320,34 +320,6 @@ const jobSummaryRows = [
     name: "Guardian",
     effect: "Rugs against the bakery last X% less time",
     category: "Defense",
-  },
-];
-
-const jobStoreRows = [
-  {
-    area: "Store placement",
-    detail: "Add a Jobs tab to the existing store",
-    outcome: "Players know this is part of the core economy, not a separate side menu",
-  },
-  {
-    area: "Catalog",
-    detail: "Show all available jobs for direct purchase",
-    outcome: "Players can optimize for the job that best fits their bakery plan",
-  },
-  {
-    area: "Cost",
-    detail: "Charge an expensive cookie price, with optional price increases after each purchase",
-    outcome: "Creates a strong currency sink and makes repeated swapping costly",
-  },
-  {
-    area: "Activation",
-    detail: "Buying a new job activates it and clears the old active job",
-    outcome: "The player always has exactly one active job",
-  },
-  {
-    area: "Confirmation",
-    detail: "Prompt before replacing the currently active job",
-    outcome: "Prevents accidental loss of a valuable existing job",
   },
 ];
 
@@ -417,7 +389,7 @@ const upgradeRows = [
   },
   {
     name: "Operations Desk",
-    effect: "+10% epoch point gain from objectives, +5% job purchase discount",
+    effect: "+10% epoch point gain from objectives, +5% skill purchase discount",
     actions: "400 qualifying non-bake actions",
     cookies: "140,000 cookies",
     contributors: "15",
@@ -435,13 +407,12 @@ export default function Season5({ activeSection }) {
             but with stronger governance and clearer long-term progression. The
             season focuses on five major buckets: score-based payouts,
             persistent rugs and parity systems, controlled bakery admission,
-            seasonal jobs, and shared bakery upgrades.
+            personal skills, and shared bakery upgrades.
           </P>
           <P>
-            The design goal is to make group play feel more intentional.
-            Leaders get better access control, players get personal job
-            advantages, and bakeries as a whole get a collaborative progression
-            track that lasts for the season.
+            Group play has more room for planning this season. Leaders get
+            better access control, players get personal skill advantages, and
+            bakeries share progression that lasts for the season.
           </P>
           <div
             style={{
@@ -454,7 +425,7 @@ export default function Season5({ activeSection }) {
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
             <StatCard label="Recovery Pool" value="25%" sub="active player recovery pool" />
-            <StatCard label="Job Choices" value="3" sub="random options on entry" />
+            <StatCard label="Skill Choices" value="3" sub="random options on entry" />
             <StatCard label="Shared Upgrades" value="5" sub="permanent bakery-wide unlocks" />
           </div>
 
@@ -488,9 +459,9 @@ export default function Season5({ activeSection }) {
               description="Bakeries collaborate toward permanent unlocks that increase output, pressure, support, and broader seasonal coordination."
             />
             <FeatureCard
-              title="Player Jobs"
+              title="Player Skills"
               accent="#e5719a"
-              description="Each player selects one active job, either from three random entry options or later by paying for a specific store job."
+              description="Each player selects one active skill, either from three random entry options or later by paying for a specific store skill."
             />
           </div>
 
@@ -548,7 +519,7 @@ export default function Season5({ activeSection }) {
             <thead>
               <tr>
                 <Th>Placement Pool Rule</Th>
-                <Th>Design Outcome</Th>
+                <Th>Why It Matters</Th>
               </tr>
             </thead>
             <tbody>
@@ -570,8 +541,8 @@ export default function Season5({ activeSection }) {
           <SubTitle>Participation Recovery Pool</SubTitle>
           <P>
             The participation recovery pool pays active players directly,
-            including players inside top 10 bakeries. It is intended to behave
-            more like season-long cost offset than a second whale leaderboard.
+            including players inside top 10 bakeries. It works more like a
+            season-long cost offset than a second whale leaderboard.
           </P>
           <div
             style={{
@@ -584,22 +555,22 @@ export default function Season5({ activeSection }) {
             <FeatureCard
               title="Minimum Activity Threshold"
               accent="#e5719a"
-              description="Players should need a meaningful amount of overall activity to qualify."
+              description="Players need a meaningful amount of overall activity to qualify."
             />
             <FeatureCard
               title="Minimum Active Days"
               accent="#35b0e4"
-              description="Eligibility should require showing up across multiple days rather than one burst."
+              description="Eligibility requires showing up across multiple days rather than one burst."
             />
             <FeatureCard
               title="Minimum Personal Score"
               accent="#DC8360"
-              description="Personal score contribution should matter so eligibility reflects real seasonal impact."
+              description="Personal score contribution matters so eligibility reflects real seasonal impact."
             />
             <FeatureCard
               title="Per-Player Caps"
               accent="#8b5cf6"
-              description="Caps should prevent the activity pool from functioning like a second placement leaderboard."
+              description="Caps keep the activity pool from functioning like a second placement leaderboard."
             />
           </div>
 
@@ -854,7 +825,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SubTitle>Bakery Roles</SubTitle>
           <P>
             Leaders can designate other players to help handle bakery join
-            requests. This creates a smaller governance layer without turning
+            requests. This adds a smaller governance layer without turning
             every trusted member into a full leader.
           </P>
           <TableWrapper>
@@ -887,35 +858,35 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <Callout type="tip" title="Why this matters">
             Request-based entry, passwords, and delegated approvals work best
-            together. The goal is not to make bakeries inaccessible, but to
-            give larger groups enough moderation tools to stay organized.
+            together. Larger groups can stay organized while still choosing how
+            open or selective they want their bakery to be.
           </Callout>
         </>
       )}
 
-      {activeSection === "s5-jobs" && (
+      {activeSection === "s5-skills" && (
         <>
-          <SectionTitle>Player Jobs</SectionTitle>
+          <SectionTitle>Player Skills</SectionTitle>
           <P>
-            Player Jobs are a personal advantage layer on top of the core
+            Player Skills are a personal advantage layer on top of the core
             bakery game. Right after a user creates or joins a bakery, they
-            choose one job from three random options pulled from the available
+            choose one skill from three random options pulled from the available
             pool.
           </P>
           <P>
-            The intended result is to make individual choices matter, make each
-            bakery composition more unique, and add another strategic layer
-            besides boosts and rugs. Jobs are also a late-game cookie sink
-            because players can pay a large amount to buy the exact job they
-            want from the store.
+            Your skill affects how you help the bakery. Different member skill
+            mixes can push bakeries toward stronger baking, cheaper support,
+            better rug pressure, or stronger defense. Later in the season, you
+            can spend a large amount of cookies to buy a specific skill from the
+            full pool.
           </P>
 
-          <Callout type="tip" title="Current tuning placeholder">
-            Job values use X as a placeholder until exact percentages, timers,
-            and prices are tuned. The structure is one active job per player.
+          <Callout type="tip" title="One active skill">
+            You can only have one active skill at a time. If you activate a new
+            skill, the old one is cleared after you confirm the swap.
           </Callout>
 
-          <SubTitle>Job Choice Loop</SubTitle>
+          <SubTitle>Skill Choice Loop</SubTitle>
           <div
             style={{
               display: "grid",
@@ -924,7 +895,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
               marginBottom: 24,
             }}
           >
-            {jobLoopSteps.map((item) => (
+            {skillLoopSteps.map((item) => (
               <StepCard
                 key={item.step}
                 step={item.step}
@@ -939,32 +910,32 @@ score_scaler(day) = 1 + (0.05 * day)`}
             <thead>
               <tr>
                 <Th>Rule</Th>
-                <Th>Behavior</Th>
-                <Th>Design Intent</Th>
+                <Th>What Happens</Th>
+                <Th>Why It Matters</Th>
               </tr>
             </thead>
             <tbody>
-              {jobRuleRows.map((row) => (
+              {skillRuleRows.map((row) => (
                 <tr key={row.rule}>
                   <Td highlight>{row.rule}</Td>
                   <Td>{row.behavior}</Td>
-                  <Td>{row.intent}</Td>
+                  <Td>{row.reason}</Td>
                 </tr>
               ))}
             </tbody>
           </TableWrapper>
 
-          <SubTitle>Example Job Pool</SubTitle>
+          <SubTitle>Example Skill Pool</SubTitle>
           <TableWrapper>
             <thead>
               <tr>
-                <Th>Job</Th>
+                <Th>Skill</Th>
                 <Th>Effect</Th>
                 <Th>Category</Th>
               </tr>
             </thead>
             <tbody>
-              {jobSummaryRows.map((row) => (
+              {skillSummaryRows.map((row) => (
                 <tr key={row.name}>
                   <Td highlight>{row.name}</Td>
                   <Td>{row.effect}</Td>
@@ -974,43 +945,29 @@ score_scaler(day) = 1 + (0.05 * day)`}
             </tbody>
           </TableWrapper>
 
-          <SubTitle>Jobs Store Tab</SubTitle>
+          <SubTitle>Skills Store Tab</SubTitle>
           <P>
-            The existing store should add a Jobs tab. This gives players a way
-            to grind toward a specific job instead of creating alternate
-            accounts to hunt for the perfect random opening roll.
+            The store has a Skills tab where you can buy a specific skill from
+            the full pool. This is expensive, and the price can increase after
+            each skill purchase.
           </P>
-          <TableWrapper>
-            <thead>
-              <tr>
-                <Th>Area</Th>
-                <Th>Detail</Th>
-                <Th>Outcome</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {jobStoreRows.map((row) => (
-                <tr key={row.area}>
-                  <Td highlight>{row.area}</Td>
-                  <Td>{row.detail}</Td>
-                  <Td>{row.outcome}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrapper>
+          <P>
+            Buying a new skill activates it and removes your previous active
+            skill. You will be asked to confirm before the swap is completed.
+          </P>
 
           <SubTitle>Member Visibility</SubTitle>
           <P>
-            Active jobs should be visible on bakery member lists and related
-            join-review surfaces. This lets founders and managers evaluate
-            applicants and current members based on the job they bring to the
-            bakery, not only their raw activity.
+            Active skills are visible on bakery member lists and join requests.
+            Founders and managers can evaluate applicants and current members
+            based on the skill they bring to the bakery, not only their raw
+            activity.
           </P>
 
-          <Callout type="info" title="Jobs should shape bakery identity">
-            The strongest version of this system is not a private stat bonus.
-            Job distribution should influence bakery composition, join
-            decisions, boost planning, rug strategy, and defensive coverage.
+          <Callout type="info" title="Skills Shape Bakery Identity">
+            Skills are part of bakery composition. A member's active skill can
+            affect boost planning, rug strategy, defensive coverage, and join
+            decisions.
           </Callout>
         </>
       )}
@@ -1025,9 +982,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
             and the number of unlocked upgrades becomes the bakery's level.
           </P>
           <P>
-            The system is designed to increase participation, create more
-            reasons for members to transact, and give bakeries strategic
-            identity beyond raw leaderboard position.
+            Upgrades give members more reasons to contribute throughout the
+            season and give bakeries a strategic identity beyond raw leaderboard
+            position.
           </P>
 
           <div
@@ -1112,8 +1069,8 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Unlock Order Scaling</SubTitle>
           <P>
-            Later upgrades should become meaningfully harder so that full Bakery
-            Level 5 remains a real seasonal achievement.
+            Later upgrades become meaningfully harder, so full Bakery Level 5 is
+            a real seasonal achievement.
           </P>
           <TableWrapper>
             <thead>
@@ -1161,17 +1118,17 @@ final_unique_contributors =
             during the season. Once an upgrade begins receiving contributions,
             its size band is snapshotted and locked for that specific upgrade.
           </P>
-          <Callout type="warning" title="Snapshotting matters">
+          <Callout type="warning" title="Snapshotting Matters">
             Upgrade scaling may increase later if the bakery reaches a higher
-            committed-member band, but it should never decrease during the
-            season. Members who joined in the last 24 hours do not count toward
+            committed-member band, but it never decreases during the season.
+            Members who joined in the last 24 hours do not count toward
             unique contributor requirements.
           </Callout>
 
-          <Callout type="info" title="Current cap interaction">
-            Season 5 currently sets bakery size to 50, so the 51+ size band is
-            effectively future-proofing unless the cap changes or special cases
-            are introduced later.
+          <Callout type="info" title="Size Cap Note">
+            Season 5 bakery size is capped at 50 members. The 51+ size band only
+            applies if a special case or future cap change allows larger
+            bakeries.
           </Callout>
 
           <SubTitle>Shared Upgrade Set</SubTitle>
