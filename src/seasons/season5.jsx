@@ -65,7 +65,7 @@ const changelog = [
   },
   {
     type: "changed",
-    description: "Prize pool shifts to a 75% score-weighted placement pool and 25% participation recovery pool",
+    description: "Prize pool shifts to a 75% score-weighted placement pool and 25% activity pool",
   },
   {
     type: "changed",
@@ -424,7 +424,7 @@ export default function Season5({ activeSection }) {
           >
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
-            <StatCard label="Recovery Pool" value="25%" sub="active player recovery pool" />
+            <StatCard label="Activity Pool" value="25%" sub="active player pool" />
             <StatCard label="Skill Choices" value="3" sub="random options on entry" />
             <StatCard label="Shared Upgrades" value="5" sub="permanent bakery-wide unlocks" />
           </div>
@@ -476,7 +476,7 @@ export default function Season5({ activeSection }) {
           <P>
             Season 5 splits the seasonal prize pool into two parts:
             <strong> 75%</strong> for a placement pool and <strong>25%</strong>
-            {" "}for a participation recovery pool. The top 10 bakeries still
+            {" "}for an activity pool. The top 10 bakeries still
             matter, but fixed rank buckets are replaced with score-weighted
             payout inside that top 10.
           </P>
@@ -496,7 +496,7 @@ export default function Season5({ activeSection }) {
               description="Reserved for the top 10 bakeries. Qualification is rank-based, but payout share is determined by final season score."
             />
             <FeatureCard
-              title="Participation Recovery Pool 25%"
+              title="Activity Pool 25%"
               accent="#DC8360"
               description="Paid to active individual players who contributed meaningfully during the season, including players in winning bakeries."
             />
@@ -538,11 +538,11 @@ export default function Season5({ activeSection }) {
             </tbody>
           </TableWrapper>
 
-          <SubTitle>Participation Recovery Pool</SubTitle>
+          <SubTitle>Activity Pool</SubTitle>
           <P>
-            The participation recovery pool pays active players directly,
-            including players inside top 10 bakeries. It works more like a
-            season-long cost offset than a second whale leaderboard.
+            The activity pool pays active players directly, including players
+            inside top 10 bakeries. It works more like a season-long cost offset
+            than a second whale leaderboard.
           </P>
           <div
             style={{
