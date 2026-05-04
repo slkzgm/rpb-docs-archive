@@ -86,7 +86,7 @@ const changelog = [
   },
   {
     type: "changed",
-    description: "Prize pool shifts to a 75% score-weighted placement pool and 25% activity pool",
+    description: "Prize pool pays through a 100% score-weighted placement pool",
   },
   {
     type: "changed",
@@ -446,8 +446,7 @@ export default function Season5({ activeSection }) {
             }}
           >
             <StatCard label="Bakery Size" value="50" sub="member cap" />
-            <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
-            <StatCard label="Activity Pool" value="25%" sub="active player pool" />
+            <StatCard label="Placement Pool" value="100%" sub="top 10 only, score-weighted" />
             <StatCard label="Baking Cadence" value="5 blocks" sub="once baking opens" />
             {SHOW_SEASON5_PLAYER_SKILLS && (
               <StatCard label="Skill Choices" value="3" sub="random options on entry" />
@@ -507,14 +506,13 @@ export default function Season5({ activeSection }) {
         <>
           <SectionTitle>Payouts & Score</SectionTitle>
           <P>
-            Season 5 splits the seasonal prize pool into two parts:
-            <strong> 75%</strong> for a placement pool and <strong>25%</strong>
-            {" "}for an activity pool. The top 10 bakeries still
-            matter, but fixed rank buckets are replaced with score-weighted
-            payout inside that top 10.
+            Season 5 uses one placement pool: <strong>100%</strong> of the
+            seasonal prize pool is reserved for the top 10 bakeries. The top 10
+            still qualify by rank, but payout inside that group is based on
+            final season score instead of fixed rank buckets.
           </P>
 
-          <SubTitle>Prize Pool Split</SubTitle>
+          <SubTitle>Prize Pool</SubTitle>
           <div
             style={{
               display: "grid",
@@ -524,14 +522,9 @@ export default function Season5({ activeSection }) {
             }}
           >
             <FeatureCard
-              title="Placement Pool 75%"
+              title="Placement Pool 100%"
               accent="#35b0e4"
               description="Reserved for the top 10 bakeries. Qualification is rank-based, but payout share is determined by final season score."
-            />
-            <FeatureCard
-              title="Activity Pool 25%"
-              accent="#DC8360"
-              description="Paid to active individual players who contributed meaningfully during the season, including players in winning bakeries."
             />
           </div>
 
@@ -545,7 +538,7 @@ export default function Season5({ activeSection }) {
             <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
 {`bakery placement payout =
   (bakery_final_score / total_final_score_of_top_10)
-  * (0.75 * total_prize_pool)`}
+  * total_prize_pool`}
             </pre>
           </Code>
           <TableWrapper>
@@ -570,48 +563,6 @@ export default function Season5({ activeSection }) {
               </tr>
             </tbody>
           </TableWrapper>
-
-          <SubTitle>Activity Pool</SubTitle>
-          <P>
-            The activity pool pays active players directly, including players
-            inside top 10 bakeries. It works more like a season-long cost offset
-            than a second whale leaderboard.
-          </P>
-          <P>
-            Exact eligibility is based on meaningful participation, not only
-            membership in a strong bakery. Players should expect activity,
-            active days, personal score contribution, and per-player caps to all
-            matter.
-          </P>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 12,
-              marginBottom: 20,
-            }}
-          >
-            <FeatureCard
-              title="Minimum Activity Threshold"
-              accent="#e5719a"
-              description="Players need a meaningful amount of overall activity to qualify."
-            />
-            <FeatureCard
-              title="Minimum Active Days"
-              accent="#35b0e4"
-              description="Eligibility requires showing up across multiple days rather than one burst."
-            />
-            <FeatureCard
-              title="Minimum Personal Score"
-              accent="#DC8360"
-              description="Personal score contribution matters so eligibility reflects real seasonal impact."
-            />
-            <FeatureCard
-              title="Per-Player Caps"
-              accent="#8b5cf6"
-              description="Caps keep the activity pool from functioning like a second placement leaderboard."
-            />
-          </div>
 
           <SubTitle>Score</SubTitle>
           <P>
@@ -668,8 +619,8 @@ score_scaler(day) = 1 + (0.05 * day)`}
             payout share.
           </Callout>
           <Callout type="tip" title="Simple way to read it">
-            Placement Pool is the winner-upside pool for top 10 bakeries.
-            Activity Pool is the cost-offset style pool for active contributors.
+            The prize pool is not divided into separate buckets. The full pool
+            follows score share among the top 10 bakeries.
           </Callout>
         </>
       )}
