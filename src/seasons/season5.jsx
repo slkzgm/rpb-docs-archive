@@ -1102,39 +1102,44 @@ score_scaler(day) = 1 + (0.05 * day)`}
             </tbody>
           </TableWrapper>
 
-          <SubTitle>Final Scaling Formula</SubTitle>
-          <Code>
-            <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-{`committed_at =
-  max(member_joined_bakery_at, baking_start_at) + 24 hours
+          <SubTitle>How Targets Scale</SubTitle>
+          <P>
+            Upgrade targets are based on two things: how many committed members
+            the bakery has, and how many upgrades the bakery has already
+            unlocked. Bigger committed bakeries get bigger targets, and later
+            upgrades are harder than earlier ones.
+          </P>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
+              gap: 12,
+              marginBottom: 24,
+            }}
+          >
+            <FeatureCard
+              title="Bakery Size"
+              accent="#35b0e4"
+              description="Targets use the bakery's committed-member size band while the upgrade is still incomplete."
+            />
+            <FeatureCard
+              title="Unlock Order"
+              accent="#DC8360"
+              description="The first upgrade is easiest. Each later upgrade needs more total team contribution."
+            />
+            <FeatureCard
+              title="Contribution Limits"
+              accent="#e5719a"
+              description="Per-player cookie caps and contributor requirements keep upgrades team-driven."
+            />
+          </div>
 
-committed_member =
-  now >= committed_at
-  and qualifying_actions_after_baking_start >= 10
-
-upgrade_size_band =
-  highest committed-member size band reached
-  while the upgrade is incomplete
-
-final_action_goal =
-  round(base_action_goal * size_multiplier * unlock_multiplier)
-
-final_cookie_goal =
-  round(base_cookie_goal * size_multiplier * unlock_multiplier)
-
-final_unique_contributors =
-  min(
-    committed_members,
-    base_unique_contributors + unique_contributor_bonus
-  )`}
-            </pre>
-          </Code>
-
-          <SubTitle>Ratcheting Size Bands</SubTitle>
+          <SubTitle>Targets Can Rise</SubTitle>
           <P>
             Upgrade targets are not locked by the first contribution. While an
-            upgrade is incomplete, its requirements use the highest committed-
-            member size band the bakery has reached since baking opened.
+            upgrade is incomplete, its requirements use the highest
+            committed-member size band the bakery has reached since baking
+            opened.
           </P>
           <P>
             If the bakery grows from 10 committed members to 25 or 50 committed
@@ -1142,7 +1147,7 @@ final_unique_contributors =
             increase to the new band. Targets never decrease while incomplete.
             Once an upgrade unlocks, its completed target is final.
           </P>
-          <Callout type="warning" title="Ratcheting Targets">
+          <Callout type="warning" title="Growing Bakeries">
             A small bakery cannot freeze low upgrade targets by contributing
             early and then adding many members later. Growth can raise
             incomplete upgrade requirements, but it cannot lower them.
