@@ -82,7 +82,7 @@ const changelog = [
   ...(SHOW_SEASON5_PLAYER_SKILLS ? playerSkillsChangelogEntries : []),
   {
     type: "added",
-    description: "Shared bakery upgrades create bakery-wide progression and permanent seasonal effects",
+    description: "Four shared bakery upgrades create bakery-wide progression and permanent seasonal effects",
   },
   {
     type: "changed",
@@ -370,44 +370,36 @@ const unlockOrderRows = [
   { order: "2nd unlocked upgrade", multiplier: "1.20x" },
   { order: "3rd unlocked upgrade", multiplier: "1.45x" },
   { order: "4th unlocked upgrade", multiplier: "1.75x" },
-  { order: "5th unlocked upgrade", multiplier: "2.10x" },
 ];
 
 const upgradeRows = [
   {
     name: "Upgraded Oven",
-    effect: "+6% bakery bake output",
+    effect: "Increases bakery bake output; reduces rug effectiveness against the bakery",
     actions: "1,500 bake actions",
     cookies: "150,000 cookies",
     contributors: "12",
   },
   {
     name: "Propaganda Office",
-    effect: "-10% boost cost, +5% boost success chance",
+    effect: "Reduces boost cost; increases boost success chance",
     actions: "180 successful boosts",
     cookies: "120,000 cookies",
     contributors: "10",
   },
   {
     name: "Robotic Cleaners",
-    effect: "-15% cleanup cost, +10% reduced rug duration after cleanup",
+    effect: "Reduces cleanup cost; reduces rug duration after cleanup",
     actions: "100 cleanup actions",
     cookies: "100,000 cookies",
     contributors: "8",
   },
   {
     name: "Sabotage Workshop",
-    effect: "-10% rug cost, +5% rug success chance against parity-or-stronger targets only",
+    effect: "Reduces rug cost; increases rug success chance against parity-or-stronger targets only",
     actions: "140 successful rugs",
     cookies: "130,000 cookies",
     contributors: "10",
-  },
-  {
-    name: "Operations Desk",
-    effect: "+10% epoch point gain from objectives, +5% class XP gain",
-    actions: "400 qualifying non-bake actions",
-    cookies: "140,000 cookies",
-    contributors: "15",
   },
 ];
 
@@ -451,7 +443,7 @@ export default function Season5({ activeSection }) {
             {SHOW_SEASON5_PLAYER_SKILLS && (
               <StatCard label="Skill Choices" value="3" sub="random options on entry" />
             )}
-            <StatCard label="Shared Upgrades" value="5" sub="permanent bakery-wide unlocks" />
+            <StatCard label="Shared Upgrades" value="4" sub="permanent bakery-wide unlocks" />
           </div>
 
           <SubTitle>Season 5 Focus</SubTitle>
@@ -1002,9 +994,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
               marginBottom: 24,
             }}
           >
-            <StatCard label="Bakery Level" value="0-5" sub="equal to upgrades unlocked" />
+            <StatCard label="Bakery Level" value="0-4" sub="equal to upgrades unlocked" />
             <StatCard label="Unlock Gates" value="3" sub="actions, cookies, contributors" />
-            <StatCard label="Shared Upgrades" value="5" sub="same set for every bakery" />
+            <StatCard label="Shared Upgrades" value="4" sub="same set for every bakery" />
             <StatCard label="Scaling Inputs" value="2" sub="bakery size and unlock order" />
           </div>
 
@@ -1043,9 +1035,15 @@ score_scaler(day) = 1 + (0.05 * day)`}
             <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
 {`0 upgrades unlocked = Bakery Level 0
 3 upgrades unlocked = Bakery Level 3
-5 upgrades unlocked = Bakery Level 5`}
+4 upgrades unlocked = Bakery Level 4`}
             </pre>
           </Code>
+
+          <Callout type="info" title="Season 5 Upgrade Set">
+            Season 5 has four shared upgrade types. Exact percentages can change
+            by season and should be checked in-game, but each upgrade's role is
+            fixed for this season.
+          </Callout>
 
           <SubTitle>Size Scaling</SubTitle>
           <P>
@@ -1078,7 +1076,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Unlock Order Scaling</SubTitle>
           <P>
-            Later upgrades become meaningfully harder, so full Bakery Level 5 is
+            Later upgrades become meaningfully harder, so full Bakery Level 4 is
             a real seasonal achievement.
           </P>
           <TableWrapper>
