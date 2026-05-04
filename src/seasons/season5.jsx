@@ -13,22 +13,46 @@ import {
   Changelog,
 } from "../components";
 
+// Keep the draft content in place, but do not surface Player Skills for S5 unless plans change.
+const SHOW_SEASON5_PLAYER_SKILLS = false;
+
+const season5Sections = [
+  { id: "s5-overview", title: "Overview", icon: "🍞" },
+  { id: "s5-payouts", title: "Payouts & Score", icon: "🏆" },
+  { id: "s5-combat", title: "Rugs, Parity & Caps", icon: "⚔️" },
+  { id: "s5-calculator", title: "Score Calculator", icon: "🧮" },
+  { id: "s5-governance", title: "Bakery Governance", icon: "🏠" },
+  ...(SHOW_SEASON5_PLAYER_SKILLS
+    ? [{ id: "s5-skills", title: "Player Skills", icon: "✨" }]
+    : []),
+  { id: "s5-upgrades", title: "Bakery Upgrades", icon: "⬆️" },
+];
+
 export const meta = {
   id: "season-5",
   number: 5,
   title: "Season 5",
-  subtitle: "Score-weighted payouts, bakery governance, personal skills, and shared upgrades",
+  subtitle: SHOW_SEASON5_PLAYER_SKILLS
+    ? "Score-weighted payouts, bakery governance, personal skills, and shared upgrades"
+    : "Score-weighted payouts, bakery governance, and shared upgrades",
   status: "upcoming",
-  sections: [
-    { id: "s5-overview", title: "Overview", icon: "🍞" },
-    { id: "s5-payouts", title: "Payouts & Score", icon: "🏆" },
-    { id: "s5-combat", title: "Rugs, Parity & Caps", icon: "⚔️" },
-    { id: "s5-calculator", title: "Score Calculator", icon: "🧮" },
-    { id: "s5-governance", title: "Bakery Governance", icon: "🏠" },
-    { id: "s5-skills", title: "Player Skills", icon: "✨" },
-    { id: "s5-upgrades", title: "Bakery Upgrades", icon: "⬆️" },
-  ],
+  sections: season5Sections,
 };
+
+const playerSkillsChangelogEntries = [
+  {
+    type: "added",
+    description: "Players choose one personal skill after creating or joining a bakery from three random options",
+  },
+  {
+    type: "added",
+    description: "A new Skills store tab lets players buy and activate a specific skill from the full pool for a large cookie cost",
+  },
+  {
+    type: "changed",
+    description: "Only one personal skill can be active at a time; activating a new skill replaces the old one after confirmation",
+  },
+];
 
 const changelog = [
   {
@@ -47,18 +71,7 @@ const changelog = [
     type: "changed",
     description: "Bakery size cap increases to 50 members",
   },
-  {
-    type: "added",
-    description: "Players choose one personal skill after creating or joining a bakery from three random options",
-  },
-  {
-    type: "added",
-    description: "A new Skills store tab lets players buy and activate a specific skill from the full pool for a large cookie cost",
-  },
-  {
-    type: "changed",
-    description: "Only one personal skill can be active at a time; activating a new skill replaces the old one after confirmation",
-  },
+  ...(SHOW_SEASON5_PLAYER_SKILLS ? playerSkillsChangelogEntries : []),
   {
     type: "added",
     description: "Shared bakery upgrades create bakery-wide progression and permanent seasonal effects",
@@ -389,7 +402,9 @@ const upgradeRows = [
   },
   {
     name: "Operations Desk",
-    effect: "+10% epoch point gain from objectives, +5% skill purchase discount",
+    effect: SHOW_SEASON5_PLAYER_SKILLS
+      ? "+10% epoch point gain from objectives, +5% skill purchase discount"
+      : "+10% epoch point gain from objectives",
     actions: "400 qualifying non-bake actions",
     cookies: "140,000 cookies",
     contributors: "15",
@@ -405,13 +420,15 @@ export default function Season5({ activeSection }) {
           <P>
             Season 5 brings grouped bakeries back to the center of the game,
             but with stronger governance and clearer long-term progression. The
-            season focuses on five major buckets: score-based payouts,
+            season focuses on {SHOW_SEASON5_PLAYER_SKILLS ? "five" : "four"} major buckets: score-based payouts,
             persistent rugs and parity systems, controlled bakery admission,
-            personal skills, and shared bakery upgrades.
+            {SHOW_SEASON5_PLAYER_SKILLS
+              ? " personal skills, and shared bakery upgrades."
+              : " and shared bakery upgrades."}
           </P>
           <P>
             Group play has more room for planning this season. Leaders get
-            better access control, players get personal skill advantages, and
+            better access control, members get clearer ways to contribute, and
             bakeries share progression that lasts for the season.
           </P>
           <div
@@ -425,7 +442,9 @@ export default function Season5({ activeSection }) {
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="75%" sub="top 10 only, score-weighted" />
             <StatCard label="Activity Pool" value="25%" sub="active player pool" />
-            <StatCard label="Skill Choices" value="3" sub="random options on entry" />
+            {SHOW_SEASON5_PLAYER_SKILLS && (
+              <StatCard label="Skill Choices" value="3" sub="random options on entry" />
+            )}
             <StatCard label="Shared Upgrades" value="5" sub="permanent bakery-wide unlocks" />
           </div>
 
@@ -458,11 +477,13 @@ export default function Season5({ activeSection }) {
               accent="#DC8360"
               description="Bakeries collaborate toward permanent unlocks that increase output, pressure, support, and broader seasonal coordination."
             />
-            <FeatureCard
-              title="Player Skills"
-              accent="#e5719a"
-              description="Each player selects one active skill, either from three random entry options or later by paying for a specific store skill."
-            />
+            {SHOW_SEASON5_PLAYER_SKILLS && (
+              <FeatureCard
+                title="Player Skills"
+                accent="#e5719a"
+                description="Each player selects one active skill, either from three random entry options or later by paying for a specific store skill."
+              />
+            )}
           </div>
 
           <SubTitle>Changelog</SubTitle>
@@ -864,7 +885,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
         </>
       )}
 
-      {activeSection === "s5-skills" && (
+      {SHOW_SEASON5_PLAYER_SKILLS && activeSection === "s5-skills" && (
         <>
           <SectionTitle>Player Skills</SectionTitle>
           <P>
