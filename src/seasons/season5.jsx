@@ -347,19 +347,19 @@ const skillSummaryRows = [
 const sizeScalingRows = [
   {
     members: "1-10 committed members",
-    multiplier: "0.85x",
+    multiplier: "1.75x",
     cookieCap: "max(10%, 1 / committed members)",
     bonus: "+0",
   },
   {
     members: "11-25 committed members",
-    multiplier: "1.05x",
+    multiplier: "4.00x",
     cookieCap: "7.5% of cookie goal",
     bonus: "+2",
   },
   {
     members: "26-50 committed members",
-    multiplier: "1.50x",
+    multiplier: "7.00x",
     cookieCap: "5% of cookie goal",
     bonus: "+4",
   },
@@ -383,8 +383,8 @@ const upgradeRows = [
   {
     name: "Propaganda Office",
     effect: "Reduces boost cost; increases boost success chance",
-    actions: "180 successful boosts",
-    cookies: "750,000 cookies",
+    actions: "360 successful boosts",
+    cookies: "1,800,000 cookies",
     contributors: "10",
   },
   {
@@ -1091,6 +1091,12 @@ score_scaler(day) = 1 + (0.05 * day)`}
             baking window, and many bakeries should finish the season with only
             a subset unlocked.
           </P>
+          <P>
+            Some upgrades are deliberately heavier choices. Propaganda Office
+            has the highest base requirements because boost efficiency is a
+            broad strategic advantage, so chasing it slows a bakery's path to
+            later levels.
+          </P>
           <TableWrapper>
             <thead>
               <tr>
@@ -1122,9 +1128,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             single member can carry a shared upgrade.
           </P>
           <P>
-            The small-bakery multiplier is intentionally only a shallow discount.
-            It keeps legitimate small teams viable without making the 1-10 band
-            a cheap staging path for later growth.
+            Cookie targets scale aggressively with bakery size because large
+            bakeries may coordinate many high-efficiency bakers. The goal is for
+            every size band to need sustained seasonal baking for a full Level 4
+            unlock, not just the smaller bands.
           </P>
           <div
             style={{
