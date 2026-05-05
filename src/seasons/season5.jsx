@@ -347,19 +347,19 @@ const skillSummaryRows = [
 const sizeScalingRows = [
   {
     members: "1-10 committed members",
-    multiplier: "1.75x",
+    multiplier: "1.00x",
     cookieCap: "max(10%, 1 / committed members)",
     bonus: "+0",
   },
   {
     members: "11-25 committed members",
-    multiplier: "4.00x",
+    multiplier: "2.50x",
     cookieCap: "7.5% of cookie goal",
     bonus: "+2",
   },
   {
     members: "26-50 committed members",
-    multiplier: "7.00x",
+    multiplier: "5.00x",
     cookieCap: "5% of cookie goal",
     bonus: "+4",
   },
@@ -377,28 +377,28 @@ const upgradeRows = [
     name: "Upgraded Oven",
     effect: "Increases bakery bake output; reduces rug effectiveness against the bakery",
     actions: "1,500 bake actions",
-    cookies: "900,000 cookies",
+    cookies: "1,500,000 cookies",
     contributors: "12",
   },
   {
     name: "Propaganda Office",
     effect: "Reduces boost cost; increases boost success chance",
     actions: "360 successful boosts",
-    cookies: "1,800,000 cookies",
+    cookies: "3,000,000 cookies",
     contributors: "10",
   },
   {
     name: "Robotic Cleaners",
     effect: "Reduces cleanup cost; reduces rug duration after cleanup",
     actions: "100 cleanup actions",
-    cookies: "650,000 cookies",
+    cookies: "1,200,000 cookies",
     contributors: "8",
   },
   {
     name: "Sabotage Workshop",
     effect: "Reduces rug cost; increases rug success chance against parity-or-stronger targets only",
     actions: "140 successful rugs",
-    cookies: "800,000 cookies",
+    cookies: "1,400,000 cookies",
     contributors: "10",
   },
 ];
@@ -1128,10 +1128,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
             single member can carry a shared upgrade.
           </P>
           <P>
-            Cookie targets scale aggressively with bakery size because large
-            bakeries may coordinate many high-efficiency bakers. The goal is for
-            every size band to need sustained seasonal baking for a full Level 4
-            unlock, not just the smaller bands.
+            Size multipliers are intentionally simple. Small bakeries use the
+            base target, mid-size bakeries pay more, and full bakeries pay the
+            most because they have more committed bakers contributing.
           </P>
           <div
             style={{
