@@ -347,19 +347,19 @@ const skillSummaryRows = [
 const sizeScalingRows = [
   {
     members: "1-10 committed members",
-    multiplier: "0.8x",
-    cookieCap: "10% of cookie goal",
+    multiplier: "0.85x",
+    cookieCap: "max(10%, 1 / committed members)",
     bonus: "+0",
   },
   {
     members: "11-25 committed members",
-    multiplier: "1.0x",
+    multiplier: "1.05x",
     cookieCap: "7.5% of cookie goal",
     bonus: "+2",
   },
   {
     members: "26-50 committed members",
-    multiplier: "1.3x",
+    multiplier: "1.50x",
     cookieCap: "5% of cookie goal",
     bonus: "+4",
   },
@@ -377,28 +377,28 @@ const upgradeRows = [
     name: "Upgraded Oven",
     effect: "Increases bakery bake output; reduces rug effectiveness against the bakery",
     actions: "1,500 bake actions",
-    cookies: "150,000 cookies",
+    cookies: "900,000 cookies",
     contributors: "12",
   },
   {
     name: "Propaganda Office",
     effect: "Reduces boost cost; increases boost success chance",
     actions: "180 successful boosts",
-    cookies: "120,000 cookies",
+    cookies: "750,000 cookies",
     contributors: "10",
   },
   {
     name: "Robotic Cleaners",
     effect: "Reduces cleanup cost; reduces rug duration after cleanup",
     actions: "100 cleanup actions",
-    cookies: "100,000 cookies",
+    cookies: "650,000 cookies",
     contributors: "8",
   },
   {
     name: "Sabotage Workshop",
     effect: "Reduces rug cost; increases rug success chance against parity-or-stronger targets only",
     actions: "140 successful rugs",
-    cookies: "130,000 cookies",
+    cookies: "800,000 cookies",
     contributors: "10",
   },
 ];
@@ -1085,6 +1085,12 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Later upgrades become meaningfully harder, so full Bakery Level 4 is
             a real seasonal achievement.
           </P>
+          <P>
+            The targets are intentionally tuned high. Fully unlocking all four
+            upgrades is meant to take an active, dedicated bakery most of the
+            baking window, and many bakeries should finish the season with only
+            a subset unlocked.
+          </P>
           <TableWrapper>
             <thead>
               <tr>
@@ -1108,6 +1114,17 @@ score_scaler(day) = 1 + (0.05 * day)`}
             the bakery has, and how many upgrades the bakery has already
             unlocked. Bigger committed bakeries get bigger targets, and later
             upgrades are harder than earlier ones.
+          </P>
+          <P>
+            In the 1-10 committed-member band, the per-player cookie cap expands
+            only enough for all committed members together to be able to finish
+            the cookie requirement. Larger bakeries keep stricter caps so no
+            single member can carry a shared upgrade.
+          </P>
+          <P>
+            The small-bakery multiplier is intentionally only a shallow discount.
+            It keeps legitimate small teams viable without making the 1-10 band
+            a cheap staging path for later growth.
           </P>
           <div
             style={{
@@ -1148,9 +1165,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Once an upgrade unlocks, its completed target is final.
           </P>
           <Callout type="warning" title="Growing Bakeries">
-            A small bakery cannot freeze low upgrade targets by contributing
-            early and then adding many members later. Growth can raise
-            incomplete upgrade requirements, but it cannot lower them.
+            The base cookie goals are intentionally high enough that unlocking
+            all four upgrades at any size should require sustained seasonal
+            baking. Starting small does not make a fast full unlock cheap.
           </Callout>
 
           <SubTitle>Shared Upgrade Set</SubTitle>
