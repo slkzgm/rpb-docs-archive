@@ -96,23 +96,23 @@ const scoreExamples = [
 ];
 
 const matchupRows = [
-  { lowerBound: 0, label: "<20%", multiplier: "2.00x", interpretation: "Very small bakery attacking far up" },
-  { lowerBound: 20, label: "20%+", multiplier: "1.70x", interpretation: "Still punching up hard" },
-  { lowerBound: 35, label: "35%+", multiplier: "1.40x", interpretation: "Meaningful underdog discount" },
-  { lowerBound: 50, label: "50%+", multiplier: "1.15x", interpretation: "Moderate punch-up" },
+  { lowerBound: 0, label: "<20%", multiplier: "2.00x", interpretation: "Large strength gap against the attacker" },
+  { lowerBound: 20, label: "20%+", multiplier: "1.70x", interpretation: "Attacker remains far below target strength" },
+  { lowerBound: 35, label: "35%+", multiplier: "1.40x", interpretation: "Attacker is below target strength" },
+  { lowerBound: 50, label: "50%+", multiplier: "1.15x", interpretation: "Attacker is closer to target strength" },
   { lowerBound: 70, label: "70%+", multiplier: "1.00x", interpretation: "Parity starts" },
   { lowerBound: 130, label: "130%+", multiplier: "1.00x", interpretation: "Parity ends" },
-  { lowerBound: 160, label: "160%+", multiplier: "1.20x", interpretation: "Bullying smaller targets starts costing more" },
-  { lowerBound: 200, label: "200%+", multiplier: "1.60x", interpretation: "Clear overmatch" },
-  { lowerBound: 300, label: "300%+", multiplier: "2.50x", interpretation: "Heavy favorite premium" },
+  { lowerBound: 160, label: "160%+", multiplier: "1.20x", interpretation: "Attacker is stronger than target" },
+  { lowerBound: 200, label: "200%+", multiplier: "1.60x", interpretation: "Attacker is much stronger than target" },
+  { lowerBound: 300, label: "300%+", multiplier: "2.50x", interpretation: "Large strength advantage for attacker" },
   { lowerBound: 500, label: "500%+", multiplier: "4.00x", interpretation: "Extremely lopsided matchup" },
-  { lowerBound: 800, label: "800%+", multiplier: "6.00x", interpretation: "Maximum bully premium" },
+  { lowerBound: 800, label: "800%+", multiplier: "6.00x", interpretation: "Maximum matchup multiplier" },
 ];
 
 const parityRows = [
-  { lowerBound: 0, label: "<20%", scaler: "40%", interpretation: "Weakest punch-up odds" },
-  { lowerBound: 20, label: "20%+", scaler: "55%", interpretation: "Still discounted" },
-  { lowerBound: 35, label: "35%+", scaler: "70%", interpretation: "Underdog gets more live" },
+  { lowerBound: 0, label: "<20%", scaler: "40%", interpretation: "Lowest effective hit-rate band" },
+  { lowerBound: 20, label: "20%+", scaler: "55%", interpretation: "Reduced effective hit rate" },
+  { lowerBound: 35, label: "35%+", scaler: "70%", interpretation: "Improved effective hit rate" },
   { lowerBound: 50, label: "50%+", scaler: "85%", interpretation: "Near-parity odds" },
   { lowerBound: 70, label: "70%+", scaler: "95%", interpretation: "Almost full listed chance" },
   { lowerBound: 100, label: "100%+", scaler: "100%", interpretation: "Full listed rug chance" },
@@ -141,51 +141,47 @@ const governanceFeatures = [
   {
     label: "Request to Join",
     detail:
-      "The leader can require approval before new players enter, then adjust that setting later from bakery settings.",
+      "Leaders can require approval before new players enter. Leaders and managers can adjust this later from bakery settings.",
     accent: "#35b0e4",
-    background: "rgba(53,176,228,0.10)",
   },
   {
     label: "Optional Password",
     detail:
-      "Passwords can still be used, but pairing them with request review helps if a password is shared too widely.",
+      "Passwords can still be used alongside request review. Leaders and managers can update password settings.",
     accent: "#e5719a",
-    background: "rgba(229,113,154,0.10)",
   },
   {
     label: "Pending Queue",
     detail:
       "A dedicated UI shows pending join requests so authorized bakery staff can accept or deny them.",
     accent: "#DC8360",
-    background: "rgba(220,131,96,0.12)",
   },
   {
     label: "Delegated Review",
     detail:
-      "Bakery roles let leaders assign trusted members to help review pending requests without handing over full leadership.",
+      "Managers can review pending requests, update access settings, and remove members during formation.",
     accent: "#8b5cf6",
-    background: "rgba(139,92,246,0.10)",
   },
 ];
 
 const permissionRows = [
   {
     role: "Leader",
-    joinFlow: "Enable or disable request-to-join at creation or later in settings",
-    queue: "Accept or deny requests",
-    security: "Manage password and bakery settings",
+    accessSettings: "Set access at creation; update password and request-to-join later",
+    queue: "Accept or deny join requests",
+    memberManagement: "Remove members during formation",
   },
   {
     role: "Manager",
-    joinFlow: "No creation-time control",
-    queue: "Accept or deny requests when designated by the leader",
-    security: "No password ownership by default",
+    accessSettings: "Update password and request-to-join settings",
+    queue: "Accept or deny join requests",
+    memberManagement: "Remove members during formation",
   },
   {
     role: "Member",
-    joinFlow: "No management access",
+    accessSettings: "No access-setting permissions",
     queue: "No queue access",
-    security: "No governance permissions",
+    memberManagement: "No member-management permissions",
   },
 ];
 
@@ -200,7 +196,7 @@ const joinFlowSteps = [
     step: "2",
     title: "Player submits join request",
     detail:
-      "Applicant requests entry and optionally provides the bakery password if one is required.",
+      "Applicant requests entry and optionally provides the bakery password if one is required. Each player can have one pending request at a time.",
   },
   {
     step: "3",
@@ -212,7 +208,7 @@ const joinFlowSteps = [
     step: "4",
     title: "Request is accepted or denied",
     detail:
-      "Approved players join immediately; denied players remain outside and can reapply later.",
+      "Approved players join immediately. Pending players can cancel their request if they want to apply to a different bakery.",
   },
 ];
 
@@ -226,8 +222,8 @@ const sizeScalingRows = [
     sizeMultiplier: 1,
     multiplier: "1.00x",
     perPlayerCookieCapShare: 0.1,
-    cookieCap: "max(10%, 1 / committed members)",
-    contributors: "min(committed, 10)",
+    cookieCap: "At least 10% of cookie target",
+    contributors: "Up to 10 committed members",
   },
   {
     members: "11-25 committed members",
@@ -236,8 +232,8 @@ const sizeScalingRows = [
     sizeMultiplier: 2.5,
     multiplier: "2.50x",
     perPlayerCookieCapShare: 0.075,
-    cookieCap: "max(7.5%, 1 / committed members)",
-    contributors: "min(committed, 10)",
+    cookieCap: "At least 7.5% of cookie target",
+    contributors: "10 committed members",
   },
   {
     members: "26-50 committed members",
@@ -246,8 +242,8 @@ const sizeScalingRows = [
     sizeMultiplier: 5,
     multiplier: "5.00x",
     perPlayerCookieCapShare: 0.05,
-    cookieCap: "5% of cookie goal",
-    contributors: "min(committed, 10)",
+    cookieCap: "5% of cookie target",
+    contributors: "10 committed members",
   },
 ];
 
@@ -300,11 +296,10 @@ export default function Season5({ activeSection }) {
         <>
           <SectionTitle>Overview</SectionTitle>
           <P>
-            Season 5 brings grouped bakeries back to the center of the game,
-            but with stronger governance and clearer long-term progression. The
-            season focuses on four major buckets: score-based payouts,
-            persistent rugs and parity systems, controlled bakery admission,
-            and shared bakery upgrades.
+            Season 5 brings group baking back as the main way to compete.
+            Bakeries can build larger teams, manage entry more carefully, and
+            work together on shared upgrades while final payouts follow each
+            top-10 bakery's score share.
           </P>
           <P>
             Group play has more room for planning this season. Leaders get
@@ -312,10 +307,9 @@ export default function Season5({ activeSection }) {
             bakeries share progression that lasts for the season.
           </P>
           <Callout type="info" title="Formation Window">
-            Team formation opens Wednesday. During that window, players can
-            create bakeries and join bakeries, but baking is not live yet.
-            Baking starts Thursday so teams have time to organize before score
-            starts moving.
+            Bakery formation opens May 7th, one day before baking begins.
+            Players can create or join bakeries during this window, then start
+            baking for score when Season 5 goes live on May 8th.
           </Callout>
           <div
             style={{
@@ -326,9 +320,9 @@ export default function Season5({ activeSection }) {
             }}
           >
             <StatCard label="Bakery Size" value="50" sub="member cap" />
-            <StatCard label="Placement Pool" value="100%" sub="top 10 only, score-weighted" />
+            <StatCard label="Prize Payouts" value="Top 10" sub="score-weighted" />
             <StatCard label="Baking Cadence" value="5 blocks" sub="once baking opens" />
-            <StatCard label="Shared Upgrades" value="4" sub="permanent bakery-wide unlocks" />
+            <StatCard label="Bakery Upgrades" value="4" sub="permanent boosts" />
           </div>
 
           <SubTitle>Season 5 Focus</SubTitle>
@@ -343,27 +337,27 @@ export default function Season5({ activeSection }) {
             <FeatureCard
               title="Payouts & Score"
               accent="#1d4ed8"
-              description="Top-10 qualification still matters, but payout share now continues to move with final score instead of freezing into fixed rank buckets."
+              description="The top 10 bakeries qualify for payouts, and each qualified bakery's share is based on final score."
             />
             <FeatureCard
               title="Rugs & Parity"
               accent="#8b5cf6"
-              description="The Season 4 combat curves carry forward so underdog fights, parity pressure, and congestion still shape meaningful attacks."
+              description="Rug cost still depends on matchup strength, hit chance still depends on parity, and recent rug activity still adds temporary cost."
             />
             <FeatureCard
               title="Bakery Governance"
               accent="#35b0e4"
-              description="Request-based entry, optional passwords, and delegated request review make larger bakeries easier to organize."
+              description="Leaders can use join requests, optional passwords, and delegated review to manage larger bakeries."
             />
             <FeatureCard
               title="Shared Upgrades"
               accent="#DC8360"
-              description="Bakeries collaborate toward permanent unlocks that increase output, pressure, support, and broader seasonal coordination."
+              description="Members contribute actions, cookies, and participation toward permanent bakery-wide unlocks."
             />
             <FeatureCard
               title="Formation Window"
               accent="#f59e0b"
-              description="Bakeries can form before baking begins, giving players a fairer start across timezones."
+              description="Players can create or join bakeries on May 7th before baking for score begins on May 8th."
             />
           </div>
 
@@ -415,7 +409,7 @@ export default function Season5({ activeSection }) {
             <thead>
               <tr>
                 <Th>Placement Pool Rule</Th>
-                <Th>Why It Matters</Th>
+                <Th>Player Impact</Th>
               </tr>
             </thead>
             <tbody>
@@ -425,11 +419,11 @@ export default function Season5({ activeSection }) {
               </tr>
               <tr>
                 <Td highlight>Payout share follows final score</Td>
-                <Td>Continuing to bake continues to increase payout share</Td>
+                <Td>More final score increases that bakery's share of the top-10 pool</Td>
               </tr>
               <tr>
                 <Td highlight>No fixed rank percentages inside top 10</Td>
-                <Td>Front-runners cannot coast once a lead is secured</Td>
+                <Td>Final score gap matters, not only final rank</Td>
               </tr>
             </tbody>
           </TableWrapper>
@@ -438,8 +432,7 @@ export default function Season5({ activeSection }) {
           <P>
             Cookies grant score, and score-per-cookie increases over the course
             of the season. Later baking is therefore worth more score than early
-            baking, which keeps trailing bakeries and active contenders
-            incentivized to keep pushing.
+            baking.
           </P>
           <Code>
             <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
@@ -482,15 +475,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             </tbody>
           </TableWrapper>
 
-          <Callout type="info" title="Season incentive change">
-            This structure preserves winner upside, but it weakens the incentive
-            for a leading bakery to stop baking once it has created distance.
-            Staying active keeps growing score, and growing score keeps growing
-            payout share.
-          </Callout>
-          <Callout type="tip" title="Simple way to read it">
-            The prize pool is not divided into separate buckets. The full pool
-            follows score share among the top 10 bakeries.
+          <Callout type="info" title="How payout share moves">
+            A qualified bakery's payout share can continue changing until the
+            season ends. More final score increases its share of the top-10
+            score total.
           </Callout>
         </>
       )}
@@ -514,9 +502,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Rug Matchup Multiplier</SubTitle>
           <P>
-            Matchup multiplier changes <strong>rug cost</strong>. Deep punch-ups
-            receive less penalty than bully attacks, while extreme overmatch
-            setups pay sharply higher premiums.
+            Matchup multiplier changes <strong>rug cost</strong>. Attacks from
+            far below target strength and attacks from far above target
+            strength use different cost bands.
           </P>
           <TableWrapper>
             <thead>
@@ -554,9 +542,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Rug Parity Scaling</SubTitle>
           <P>
-            Parity scaling changes <strong>rug chance to land</strong>. Very
-            weak attackers still lose substantial odds, but chance ramps up
-            toward full listed hit rate as the attacker approaches parity.
+            Parity scaling changes <strong>rug chance to land</strong>. The
+            effective hit rate increases as the attacker moves closer to the
+            target's strength.
           </P>
           <TableWrapper>
             <thead>
@@ -595,8 +583,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SubTitle>Congestion Cooldown</SubTitle>
           <P>
             The congestion premium starts at +100% immediately after a rug
-            expires and decays to zero across 30 minutes. This keeps repeated
-            pressure expensive even when matchup and parity line up.
+            expires and decays to zero across 30 minutes.
           </P>
           <MechanicCurveChart
             title="Congestion Cost Curve"
@@ -637,58 +624,33 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <P>
             When a leader creates a bakery, they can enable a{" "}
             <strong>request-to-join</strong> flow. This same setting can be
-            toggled later from the bakery settings window, so bakeries can
-            tighten or loosen admission rules as the season evolves.
+            toggled later from the bakery settings window by leaders or
+            managers, so bakeries can tighten or loosen admission rules as the
+            season evolves.
           </P>
           <P>
-            Request review can also sit on top of a password. That means a
-            leaked or widely shared password does not automatically let every
-            player into the bakery.
+            Request review can also sit on top of a password. Players can only
+            have one pending bakery request at a time, and they can cancel it if
+            they want to request a different bakery.
           </P>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 12,
-              marginBottom: 24,
-            }}
-          >
+          <P>
+            During the formation window before baking starts, leaders and
+            managers can remove members from the bakery. Once baking is live,
+            bakery membership is treated as active season participation.
+          </P>
+          <div className="season-card-grid season-card-grid--max-two">
             {governanceFeatures.map((feature) => (
-              <div
+              <FeatureCard
                 key={feature.label}
-                style={{
-                  background: feature.background,
-                  border: `1px solid ${feature.accent}`,
-                  borderRadius: "16px",
-                  padding: "16px 18px",
-                  boxShadow: "0 2px 8px rgba(0,0,0,0.04)",
-                }}
-              >
-                <div style={{ marginBottom: 8 }}>
-                  <Badge variant="info">{feature.label}</Badge>
-                </div>
-                <div
-                  style={{
-                    fontSize: "13px",
-                    color: "#5f5f5f",
-                    lineHeight: 1.6,
-                  }}
-                >
-                  {feature.detail}
-                </div>
-              </div>
+                title={feature.label}
+                description={feature.detail}
+                accent={feature.accent}
+              />
             ))}
           </div>
 
           <SubTitle>Approval Flow</SubTitle>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 12,
-              marginBottom: 24,
-            }}
-          >
+          <div className="season-card-grid season-card-grid--max-two">
             {joinFlowSteps.map((item) => (
               <StepCard
                 key={item.step}
@@ -701,26 +663,26 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Bakery Roles</SubTitle>
           <P>
-            Leaders can designate other players to help handle bakery join
-            requests. This adds a smaller review layer without turning
-            every trusted member into a full leader.
+            Leaders can designate managers to help run bakery access. Managers
+            can change password and request-to-join settings, accept or deny
+            join requests, and remove members during formation.
           </P>
           <TableWrapper>
             <thead>
               <tr>
                 <Th>Role</Th>
-                <Th>Join Flow Control</Th>
+                <Th>Access Settings</Th>
                 <Th>Pending Queue</Th>
-                <Th>Security Scope</Th>
+                <Th>Member Management</Th>
               </tr>
             </thead>
             <tbody>
               {permissionRows.map((row) => (
                 <tr key={row.role}>
                   <Td highlight>{row.role}</Td>
-                  <Td>{row.joinFlow}</Td>
+                  <Td>{row.accessSettings}</Td>
                   <Td>{row.queue}</Td>
-                  <Td>{row.security}</Td>
+                  <Td>{row.memberManagement}</Td>
                 </tr>
               ))}
             </tbody>
@@ -733,7 +695,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
             collaborative progression substantially more important.
           </P>
 
-          <Callout type="tip" title="Why this matters">
+          <Callout type="tip" title="Joining model">
             Request-based entry, passwords, and delegated approvals work best
             together. Larger groups can stay organized while still choosing how
             open or selective they want their bakery to be.
@@ -746,14 +708,14 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <SectionTitle>Bakery Upgrades</SectionTitle>
           <P>
             Shared Bakery Upgrades are a bakery-wide progression system that
-            gives teams a collaborative seasonal goal. Each unlocked upgrade
-            grants a permanent bakery-wide effect for the rest of the season,
-            and the number of unlocked upgrades becomes the bakery's level.
+            gives teams a shared seasonal goal. Each upgrade starts from a base
+            action goal and base cookie goal, then scales by bakery size and
+            unlock order. When an upgrade is unlocked, its effect lasts for the
+            rest of the season.
           </P>
           <P>
-            Upgrades give members more reasons to contribute throughout the
-            season and give bakeries a strategic identity beyond raw leaderboard
-            position.
+            A bakery's level is equal to the number of shared upgrades it has
+            unlocked.
           </P>
 
           <div
@@ -772,8 +734,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Core Unlock Rule</SubTitle>
           <P>
-            Every shared upgrade has three requirements. The upgrade unlocks
-            immediately once <strong>all three</strong> are met.
+            Every shared upgrade has three requirements. Once{" "}
+            <strong>all three</strong> goals are met, the upgrade becomes
+            available as a transaction that any bakery member can perform.
           </P>
           <div
             style={{
@@ -791,7 +754,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
             <FeatureCard
               title="Cookie Goal"
               accent="#DC8360"
-              description="Contribute a fixed number of cookies toward the unlock."
+              description="Contribute enough cookies to meet the scaled cookie target."
             />
             <FeatureCard
               title="Unique Contributors"
@@ -800,34 +763,48 @@ score_scaler(day) = 1 + (0.05 * day)`}
             />
           </div>
 
-          <SubTitle>Bakery Level</SubTitle>
-          <Code>
-            <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
-{`0 upgrades unlocked = Bakery Level 0
-3 upgrades unlocked = Bakery Level 3
-4 upgrades unlocked = Bakery Level 4`}
-            </pre>
-          </Code>
-
-          <Callout type="info" title="Season 5 Upgrade Set">
-            Season 5 has four shared upgrade types. Exact percentages can change
-            by season and should be checked in-game, but each upgrade's role is
-            fixed for this season.
-          </Callout>
+          <SubTitle>Shared Upgrade Set</SubTitle>
+          <P>
+            Season 5 has four upgrades. The table below lists each
+            upgrade's base goals before size and unlock-order multipliers are
+            applied.
+          </P>
+          <TableWrapper>
+            <thead>
+              <tr>
+                <Th>Upgrade</Th>
+                <Th>Effect</Th>
+                <Th align="right">Base Action Goal</Th>
+                <Th align="right">Base Cookie Goal</Th>
+              </tr>
+            </thead>
+            <tbody>
+              {upgradeRows.map((row) => (
+                <tr key={row.name}>
+                  <Td highlight>{row.name}</Td>
+                  <Td>{row.effect}</Td>
+                  <Td align="right">{row.actions}</Td>
+                  <Td align="right">{row.cookies}</Td>
+                </tr>
+              ))}
+            </tbody>
+          </TableWrapper>
 
           <SubTitle>Size Scaling</SubTitle>
           <P>
-            Upgrade requirements scale by committed bakery size. A committed
-            member is a player who has been in the bakery for at least 24 hours
-            after baking starts and has completed at least 10 qualifying actions
-            for that bakery after baking starts. Formation time does not count
-            toward the 24-hour requirement.
+            Upgrade requirements scale by committed bakery size. Committed
+            bakery size means the number of committed members in the bakery.
+          </P>
+          <P>
+            A committed member is a player who has been in the bakery for at
+            least 24 hours after baking starts and has completed at least 10
+            qualifying actions for that bakery after baking starts. Formation
+            time does not count toward the 24-hour requirement.
           </P>
           <P>
             Upgrade progress can start once baking starts, but only committed
             members count toward size bands, unique contributor requirements,
-            and per-player cookie caps. This keeps upgrade targets tied to
-            players who are actually part of the bakery's seasonal push.
+            and per-player cookie caps.
           </P>
           <TableWrapper>
             <thead>
@@ -852,21 +829,14 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Unlock Order Scaling</SubTitle>
           <P>
-            Later upgrades become meaningfully harder, so full Bakery Level 4 is
-            a real seasonal achievement.
+            Later upgrades require more total progress. The first unlocked
+            upgrade uses the base target, and each later unlock applies a larger
+            multiplier.
           </P>
           <P>
-            The targets are intentionally tuned high. Fully unlocking all four
-            upgrades is meant to take an active, dedicated bakery most of the
-            baking window, and many bakeries should finish the season with only
-            a subset unlocked.
-          </P>
-          <P>
-            Some upgrades are deliberately heavier choices. Upgraded Oven is
-            priced as a premium production path because bake output compounds
-            across every future bake, while Propaganda Office remains the
-            highest base cookie gate because boost efficiency is the most
-            obvious action-economy upgrade to chase.
+            Full Bakery Level 4 requires all four shared upgrades. Bakeries can
+            still finish the season with partial progress or a subset of
+            upgrades unlocked.
           </P>
           <TableWrapper>
             <thead>
@@ -887,28 +857,31 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>How Targets Scale</SubTitle>
           <P>
-            Upgrade targets are based on two things: how many committed members
-            the bakery has, and how many upgrades the bakery has already
-            unlocked. Bigger committed bakeries get bigger targets, and later
-            upgrades are harder than earlier ones.
+            Final upgrade targets are based on the upgrade's base goals, the
+            bakery's committed-member size band, and the number of upgrades
+            already unlocked.
           </P>
+          <Code>
+            <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
+{`final action target = base action goal * size multiplier * unlock-order multiplier
+
+final cookie target = base cookie goal * size multiplier * unlock-order multiplier`}
+            </pre>
+          </Code>
           <P>
             In the 1-10 committed-member band, every committed member must
             contribute to the unlock. Larger bakeries use the same shared
             unique-contributor gate, but stricter cookie caps still force
-            broader participation because one member can only fund a small
-            share of the cookie goal.
+            broader participation.
           </P>
           <P>
-            Size multipliers are intentionally simple. Small bakeries use the
-            base target, mid-size bakeries pay more, and full bakeries pay the
-            most because they have more committed bakers contributing.
+            Small bakeries use the base target. Mid-size bakeries use the 2.50x
+            size multiplier, and full bakeries use the 5.00x size multiplier.
           </P>
           <P>
-            Unique contributors are intentionally the same for every upgrade:
-            each unlock needs up to {BASE_UNIQUE_CONTRIBUTORS} committed
-            contributors. Smaller bakeries need all committed members if they
-            have fewer than {BASE_UNIQUE_CONTRIBUTORS}.
+            Each unlock needs up to {BASE_UNIQUE_CONTRIBUTORS} committed
+            contributors. If a bakery has fewer than {BASE_UNIQUE_CONTRIBUTORS}{" "}
+            committed members, every committed member must contribute.
           </P>
           <div
             style={{
@@ -952,32 +925,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Once an upgrade unlocks, its completed target is final.
           </P>
           <Callout type="warning" title="Growing Bakeries">
-            The base cookie goals are intentionally high enough that unlocking
-            all four upgrades at any size should require sustained seasonal
-            baking. Starting small does not make a fast full unlock cheap.
+            Starting small does not lock in smaller requirements. Incomplete
+            upgrade targets rise when the bakery reaches a higher committed-size
+            band.
           </Callout>
-
-          <SubTitle>Shared Upgrade Set</SubTitle>
-          <TableWrapper>
-            <thead>
-              <tr>
-                <Th>Upgrade</Th>
-                <Th>Effect</Th>
-                <Th align="right">Base Action Goal</Th>
-                <Th align="right">Base Cookie Goal</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {upgradeRows.map((row) => (
-                <tr key={row.name}>
-                  <Td highlight>{row.name}</Td>
-                  <Td>{row.effect}</Td>
-                  <Td align="right">{row.actions}</Td>
-                  <Td align="right">{row.cookies}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrapper>
         </>
       )}
     </>
@@ -1112,18 +1063,6 @@ function UpgradeTargetCalculator() {
       ),
     };
   });
-  const propagandaRow = calculatorRows.find(
-    (row) => row.name === "Propaganda Office",
-  );
-  const propagandaCapDays = propagandaRow
-    ? Math.ceil(propagandaCapDaysRaw(propagandaRow.perBakerCap))
-    : 0;
-  const propagandaAverageDays = propagandaRow
-    ? Math.ceil(
-        propagandaRow.cookieGoal / clampedCommittedMembers / 100000,
-      )
-    : 0;
-
   return (
     <>
       <div
@@ -1179,16 +1118,6 @@ function UpgradeTargetCalculator() {
           value={formatWholeNumber(uniqueContributorGate)}
           sub={`base ${BASE_UNIQUE_CONTRIBUTORS}, capped by committed bakers`}
         />
-        <StatCard
-          label="Propaganda Cap"
-          value={formatCompactNumber(propagandaCapValue(propagandaRow))}
-          sub={`${propagandaCapDays} days at 100k/day`}
-        />
-        <StatCard
-          label="Even Split"
-          value={`${propagandaAverageDays} days`}
-          sub="Propaganda at 100k/day each"
-        />
       </div>
 
       <TableWrapper>
@@ -1199,7 +1128,7 @@ function UpgradeTargetCalculator() {
             <Th align="right">Cookie Goal</Th>
             <Th align="right">Per-Baker Cookie Cap</Th>
             <Th align="right">Contributor Gate</Th>
-            <Th align="right">Practical Minimum</Th>
+            <Th align="right">Minimum Bakers Needed</Th>
           </tr>
         </thead>
         <tbody>
@@ -1218,23 +1147,8 @@ function UpgradeTargetCalculator() {
         </tbody>
       </TableWrapper>
 
-      <Callout type="info" title="Production Benchmark">
-        100k cookies per day is treated as top-percentile single-user
-        production. At 50 committed bakers with no upgrades unlocked,
-        Propaganda Office costs 15M cookies and caps each baker at 750k
-        cookies. If all 50 contribute evenly, that is about 300k each, or a
-        3-day top-percentile push.
-      </Callout>
     </>
   );
-}
-
-function propagandaCapValue(row) {
-  return row?.perBakerCap ?? 0;
-}
-
-function propagandaCapDaysRaw(perBakerCap) {
-  return perBakerCap / 100000;
 }
 
 function ScoreCalculator() {
@@ -1259,8 +1173,8 @@ function ScoreCalculator() {
       </P>
       <P>
         It does not try to simulate an entire bakery's full-season score path.
-        It is meant to make the increasing value of late-season baking easier
-        to reason about.
+        Use it to compare the score value of the same cookie amount across
+        different season days.
       </P>
 
       <div
@@ -1350,10 +1264,9 @@ ${formatCompactNumber(clampedCookies)} cookies on Day ${clampedDay}
         </pre>
       </Code>
 
-      <Callout type="info" title="Why this matters">
-        Because placement payout follows final score share inside the top 10,
-        late-season score gains remain valuable even for bakeries that are
-        already safely qualified.
+      <Callout type="info" title="Payout context">
+        Placement payout follows final score share inside the top 10, so
+        late-season score gains can change payout share until the season ends.
       </Callout>
     </>
   );
