@@ -54,7 +54,7 @@ const changelog = [
   },
   {
     type: "changed",
-    description: "Once baking opens, bakeries can bake every 5 blocks",
+    description: "Once baking opens, each baker can bake every 5 blocks",
   },
   {
     type: "added",
@@ -327,7 +327,7 @@ export default function Season5({ activeSection }) {
           >
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Prize Payouts" value="Top 10" sub="score-weighted" />
-            <StatCard label="Baking Cadence" value="5 blocks" sub="once baking opens" />
+            <StatCard label="Baking Cadence" value="5 blocks" sub="per baker" />
             <StatCard label="Bakery Upgrades" value="4" sub="permanent boosts" />
           </div>
 
@@ -500,9 +500,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
 
           <SubTitle>Baking Cadence & Action Caps</SubTitle>
           <P>
-            Once baking opens, each bakery can bake every <strong>5 blocks</strong>.
-            Auto-baking follows that faster cadence for players who leave it on.
-            Boost and rug stacking limits are unchanged, so the faster bake
+            Once baking opens, each baker can bake every <strong>5 blocks</strong>.
+            Auto-baking follows that faster per-baker cadence for players who
+            leave it on. Bakeries can have up to <strong>50 members</strong>,
+            but boost and rug stacking limits are unchanged, so the faster bake
             window does not mean unlimited overlapping boosts or rugs.
           </P>
 
