@@ -270,9 +270,9 @@ const upgradeRows = [
   {
     name: "Propaganda Office",
     effect: "Boosts cost 10% less; +3 percentage points boost success chance",
-    baseActionGoal: 360,
+    baseActionGoal: 120,
     baseCookieGoal: 3000000,
-    actions: "360 successful boosts",
+    actions: "120 successful boosts",
     cookies: "3,000,000 cookies",
   },
   {
