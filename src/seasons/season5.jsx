@@ -216,56 +216,78 @@ const joinFlowSteps = [
   },
 ];
 
+const BASE_UNIQUE_CONTRIBUTORS = 10;
+
 const sizeScalingRows = [
   {
     members: "1-10 committed members",
+    minCommittedMembers: 1,
+    maxCommittedMembers: 10,
+    sizeMultiplier: 1,
     multiplier: "1.00x",
+    perPlayerCookieCapShare: 0.1,
     cookieCap: "max(10%, 1 / committed members)",
-    contributors: "all committed members",
+    contributors: "min(committed, 10)",
   },
   {
     members: "11-25 committed members",
+    minCommittedMembers: 11,
+    maxCommittedMembers: 25,
+    sizeMultiplier: 2.5,
     multiplier: "2.50x",
-    cookieCap: "7.5% of cookie goal",
-    contributors: "14",
+    perPlayerCookieCapShare: 0.075,
+    cookieCap: "max(7.5%, 1 / committed members)",
+    contributors: "min(committed, 10)",
   },
   {
     members: "26-50 committed members",
+    minCommittedMembers: 26,
+    maxCommittedMembers: 50,
+    sizeMultiplier: 5,
     multiplier: "5.00x",
+    perPlayerCookieCapShare: 0.05,
     cookieCap: "5% of cookie goal",
-    contributors: "20",
+    contributors: "min(committed, 10)",
   },
 ];
 
 const unlockOrderRows = [
-  { order: "1st unlocked upgrade", multiplier: "1.00x" },
-  { order: "2nd unlocked upgrade", multiplier: "1.20x" },
-  { order: "3rd unlocked upgrade", multiplier: "1.45x" },
-  { order: "4th unlocked upgrade", multiplier: "1.75x" },
+  { order: "1st unlocked upgrade", multiplier: "1.00x", value: 1 },
+  { order: "2nd unlocked upgrade", multiplier: "1.20x", value: 1.2 },
+  { order: "3rd unlocked upgrade", multiplier: "1.45x", value: 1.45 },
+  { order: "4th unlocked upgrade", multiplier: "1.75x", value: 1.75 },
 ];
 
 const upgradeRows = [
   {
     name: "Upgraded Oven",
     effect: "+5% bakery bake output; incoming rugs are 5% less severe",
+    baseActionGoal: 1500,
+    baseCookieGoal: 1750000,
     actions: "1,500 bake actions",
     cookies: "1,750,000 cookies",
   },
   {
     name: "Propaganda Office",
     effect: "Boosts cost 10% less; +3 percentage points boost success chance",
+    baseActionGoal: 360,
+    baseCookieGoal: 3000000,
     actions: "360 successful boosts",
     cookies: "3,000,000 cookies",
   },
   {
     name: "Robotic Cleaners",
     effect: "Cleanup Crew costs 20% less; incoming rugs expire 15% faster",
+    baseActionGoal: 40,
+    baseCookieGoal: 1200000,
     actions: "40 cleanup actions",
     cookies: "1,200,000 cookies",
   },
   {
     name: "Sabotage Workshop",
     effect: "Rugs cost 10% less; +3 percentage points rug success chance against parity-or-stronger targets only",
+    baseActionGoal: 140,
+    baseCookieGoal: 1400000,
     actions: "140 successful parity-or-stronger rugs",
     cookies: "1,400,000 cookies",
   },
@@ -872,9 +894,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
           </P>
           <P>
             In the 1-10 committed-member band, every committed member must
-            contribute to the unlock. Larger bakeries keep stricter cookie caps
-            and contributor requirements so no single member can carry a shared
-            upgrade.
+            contribute to the unlock. Larger bakeries use the same shared
+            unique-contributor gate, but stricter cookie caps still force
+            broader participation because one member can only fund a small
+            share of the cookie goal.
           </P>
           <P>
             Size multipliers are intentionally simple. Small bakeries use the
@@ -882,9 +905,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             most because they have more committed bakers contributing.
           </P>
           <P>
-            Unique contributors are intentionally the same for every upgrade.
-            The requirement scales only by committed bakery size, so teams do
-            not need to learn a different contributor target for each upgrade.
+            Unique contributors are intentionally the same for every upgrade:
+            each unlock needs up to {BASE_UNIQUE_CONTRIBUTORS} committed
+            contributors. Smaller bakeries need all committed members if they
+            have fewer than {BASE_UNIQUE_CONTRIBUTORS}.
           </P>
           <div
             style={{
@@ -910,6 +934,9 @@ score_scaler(day) = 1 + (0.05 * day)`}
               description="Per-player cookie caps and contributor requirements keep upgrades team-driven."
             />
           </div>
+
+          <SubTitle>Upgrade Target Calculator</SubTitle>
+          <UpgradeTargetCalculator />
 
           <SubTitle>Targets Can Rise</SubTitle>
           <P>
@@ -1028,6 +1055,186 @@ function formatCompactNumber(value) {
     return `${(value / 1000).toFixed(value % 1000 === 0 ? 0 : 1)}k`;
   }
   return `${Math.round(value)}`;
+}
+
+function formatWholeNumber(value) {
+  return Math.round(value).toLocaleString("en-US");
+}
+
+function getUpgradeSizeBand(committedMembers) {
+  return sizeScalingRows.find(
+    (row) =>
+      committedMembers >= row.minCommittedMembers &&
+      committedMembers <= row.maxCommittedMembers,
+  ) ?? sizeScalingRows[sizeScalingRows.length - 1];
+}
+
+function getUnlockOrder(unlockedCount) {
+  return unlockOrderRows[Math.min(unlockOrderRows.length - 1, unlockedCount)];
+}
+
+function UpgradeTargetCalculator() {
+  const [committedMembers, setCommittedMembers] = useState(50);
+  const [unlockedCount, setUnlockedCount] = useState(0);
+
+  const clampedCommittedMembers = Math.max(
+    1,
+    Math.min(50, Math.round(committedMembers)),
+  );
+  const clampedUnlockedCount = Math.max(0, Math.min(3, Math.round(unlockedCount)));
+  const sizeBand = getUpgradeSizeBand(clampedCommittedMembers);
+  const unlockOrder = getUnlockOrder(clampedUnlockedCount);
+  const uniqueContributorGate = Math.min(
+    clampedCommittedMembers,
+    BASE_UNIQUE_CONTRIBUTORS,
+  );
+  const calculatorRows = upgradeRows.map((upgrade) => {
+    const cookieGoal =
+      upgrade.baseCookieGoal * sizeBand.sizeMultiplier * unlockOrder.value;
+    const actionGoal =
+      upgrade.baseActionGoal * sizeBand.sizeMultiplier * unlockOrder.value;
+    const capShare = Math.max(
+      sizeBand.perPlayerCookieCapShare,
+      1 / clampedCommittedMembers,
+    );
+    const perBakerCap = cookieGoal * capShare;
+    const capDrivenContributorMinimum = Math.ceil(1 / capShare);
+
+    return {
+      ...upgrade,
+      actionGoal,
+      cookieGoal,
+      perBakerCap,
+      capDrivenContributorMinimum,
+      practicalContributorMinimum: Math.max(
+        uniqueContributorGate,
+        capDrivenContributorMinimum,
+      ),
+    };
+  });
+  const propagandaRow = calculatorRows.find(
+    (row) => row.name === "Propaganda Office",
+  );
+  const propagandaCapDays = propagandaRow
+    ? Math.ceil(propagandaCapDaysRaw(propagandaRow.perBakerCap))
+    : 0;
+  const propagandaAverageDays = propagandaRow
+    ? Math.ceil(
+        propagandaRow.cookieGoal / clampedCommittedMembers / 100000,
+      )
+    : 0;
+
+  return (
+    <>
+      <div
+        style={{
+          display: "grid",
+          gridTemplateColumns: "repeat(auto-fit, minmax(240px, 1fr))",
+          gap: 16,
+          marginBottom: 24,
+        }}
+      >
+        <InputCard
+          label="Committed bakers"
+          value={clampedCommittedMembers}
+          min={1}
+          max={50}
+          step={1}
+          onChange={setCommittedMembers}
+          accent="#35b0e4"
+          helper="Committed members counted for upgrade sizing"
+        />
+        <InputCard
+          label="Upgrades already unlocked"
+          value={clampedUnlockedCount}
+          min={0}
+          max={3}
+          step={1}
+          onChange={setUnlockedCount}
+          accent="#DC8360"
+          helper="Determines the next unlock-order multiplier"
+        />
+      </div>
+
+      <div
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          gap: 12,
+          marginBottom: 24,
+        }}
+      >
+        <StatCard
+          label="Size Band"
+          value={`${sizeBand.minCommittedMembers}-${sizeBand.maxCommittedMembers}`}
+          sub={`${sizeBand.multiplier} size multiplier`}
+        />
+        <StatCard
+          label="Next Upgrade"
+          value={unlockOrder.multiplier}
+          sub={unlockOrder.order}
+        />
+        <StatCard
+          label="Unique Gate"
+          value={formatWholeNumber(uniqueContributorGate)}
+          sub={`base ${BASE_UNIQUE_CONTRIBUTORS}, capped by committed bakers`}
+        />
+        <StatCard
+          label="Propaganda Cap"
+          value={formatCompactNumber(propagandaCapValue(propagandaRow))}
+          sub={`${propagandaCapDays} days at 100k/day`}
+        />
+        <StatCard
+          label="Even Split"
+          value={`${propagandaAverageDays} days`}
+          sub="Propaganda at 100k/day each"
+        />
+      </div>
+
+      <TableWrapper>
+        <thead>
+          <tr>
+            <Th>Upgrade</Th>
+            <Th align="right">Action Goal</Th>
+            <Th align="right">Cookie Goal</Th>
+            <Th align="right">Per-Baker Cookie Cap</Th>
+            <Th align="right">Contributor Gate</Th>
+            <Th align="right">Practical Minimum</Th>
+          </tr>
+        </thead>
+        <tbody>
+          {calculatorRows.map((row) => (
+            <tr key={row.name}>
+              <Td highlight>{row.name}</Td>
+              <Td align="right">{formatWholeNumber(row.actionGoal)}</Td>
+              <Td align="right">{formatWholeNumber(row.cookieGoal)}</Td>
+              <Td align="right">{formatWholeNumber(row.perBakerCap)}</Td>
+              <Td align="right">{formatWholeNumber(uniqueContributorGate)}</Td>
+              <Td align="right">
+                {formatWholeNumber(row.practicalContributorMinimum)}
+              </Td>
+            </tr>
+          ))}
+        </tbody>
+      </TableWrapper>
+
+      <Callout type="info" title="Production Benchmark">
+        100k cookies per day is treated as top-percentile single-user
+        production. At 50 committed bakers with no upgrades unlocked,
+        Propaganda Office costs 15M cookies and caps each baker at 750k
+        cookies. If all 50 contribute evenly, that is about 300k each, or a
+        3-day top-percentile push.
+      </Callout>
+    </>
+  );
+}
+
+function propagandaCapValue(row) {
+  return row?.perBakerCap ?? 0;
+}
+
+function propagandaCapDaysRaw(perBakerCap) {
+  return perBakerCap / 100000;
 }
 
 function ScoreCalculator() {
