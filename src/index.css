@@ -14,3 +14,20 @@ body {
   background: #ffdbcc;
   color: #484646;
 }
+
+.season-card-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.season-card-grid--max-two {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 560px) {
+  .season-card-grid--max-two {
+    grid-template-columns: 1fr;
+  }
+}

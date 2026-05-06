@@ -5,8 +5,10 @@ import Season1, { meta as season1Meta } from "./seasons/season1";
 import Season2, { meta as season2Meta } from "./seasons/season2";
 import Season3, { meta as season3Meta } from "./seasons/season3";
 import Season4, { meta as season4Meta } from "./seasons/season4";
+import Season5, { meta as season5Meta } from "./seasons/season5";
 
 const seasons = [
+  { meta: season5Meta, Component: Season5 },
   { meta: season4Meta, Component: Season4 },
   { meta: season3Meta, Component: Season3 },
   { meta: season2Meta, Component: Season2 },
@@ -50,9 +52,10 @@ export default function App() {
   const { meta, Component } = current;
 
   const switchPage = (pageId) => {
-    const entry = pageId === "general"
-      ? generalEntry
-      : seasons.find((s) => s.meta.id === pageId) || seasons[0];
+    const entry =
+      pageId === "general"
+        ? generalEntry
+        : seasons.find((s) => s.meta.id === pageId) || seasons[0];
     const sectionId = entry.meta.sections[0].id;
     window.location.hash = sectionId;
     setActivePage(pageId);
@@ -69,13 +72,28 @@ export default function App() {
   };
 
   return (
-    <div style={{ display: "flex", minHeight: "100vh", background: "#fff8f5", fontFamily: "'Balsamiq Sans', 'Comic Sans MS', sans-serif" }}>
-      <link href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap" rel="stylesheet" />
+    <div
+      style={{
+        display: "flex",
+        minHeight: "100vh",
+        background: "#fff8f5",
+        fontFamily: "'Balsamiq Sans', 'Comic Sans MS', sans-serif",
+      }}
+    >
+      <link
+        href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&display=swap"
+        rel="stylesheet"
+      />
 
       {sidebarOpen && (
         <div
           onClick={() => setSidebarOpen(false)}
-          style={{ position: "fixed", inset: 0, background: "rgba(0,0,0,0.3)", zIndex: 40 }}
+          style={{
+            position: "fixed",
+            inset: 0,
+            background: "rgba(0,0,0,0.3)",
+            zIndex: 40,
+          }}
         />
       )}
 
@@ -96,11 +114,25 @@ export default function App() {
         }}
         className="sidebar-desktop"
       >
-        <div style={{ padding: "24px 20px 16px", borderBottom: "1px solid #f0ece8" }}>
-          <div style={{ fontSize: "20px", fontWeight: 700, color: "#484646", letterSpacing: "-0.5px" }}>
+        <div
+          style={{
+            padding: "24px 20px 16px",
+            borderBottom: "1px solid #f0ece8",
+          }}
+        >
+          <div
+            style={{
+              fontSize: "20px",
+              fontWeight: 700,
+              color: "#484646",
+              letterSpacing: "-0.5px",
+            }}
+          >
             🍪 Rugpull Bakery
           </div>
-          <div style={{ fontSize: "12px", color: "#9a918a", marginTop: 4 }}>Game Guide</div>
+          <div style={{ fontSize: "12px", color: "#9a918a", marginTop: 4 }}>
+            Game Guide
+          </div>
         </div>
 
         {/* General */}
@@ -132,7 +164,16 @@ export default function App() {
 
         {/* Seasons */}
         <div style={{ padding: "8px 8px 4px" }}>
-          <div style={{ fontSize: "11px", color: "#b0a89f", textTransform: "uppercase", letterSpacing: "0.5px", padding: "8px 12px 6px", fontWeight: 700 }}>
+          <div
+            style={{
+              fontSize: "11px",
+              color: "#b0a89f",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+              padding: "8px 12px 6px",
+              fontWeight: 700,
+            }}
+          >
             Seasons
           </div>
           {seasons.map((s) => (
@@ -147,7 +188,8 @@ export default function App() {
                 padding: "10px 12px",
                 border: "none",
                 borderRadius: "10px",
-                background: activePage === s.meta.id ? "#e0f2fe" : "transparent",
+                background:
+                  activePage === s.meta.id ? "#e0f2fe" : "transparent",
                 color: activePage === s.meta.id ? "#1b96ca" : "#7a726b",
                 fontSize: "13px",
                 fontWeight: activePage === s.meta.id ? 700 : 400,
@@ -158,9 +200,15 @@ export default function App() {
               }}
             >
               <span>{s.meta.title}</span>
-              {s.meta.status === "active" && <Badge variant="success">Live</Badge>}
-              {s.meta.status === "ended" && <Badge variant="default">Ended</Badge>}
-              {s.meta.status === "upcoming" && <Badge variant="warning">Soon</Badge>}
+              {s.meta.status === "active" && (
+                <Badge variant="success">Live</Badge>
+              )}
+              {s.meta.status === "ended" && (
+                <Badge variant="default">Ended</Badge>
+              )}
+              {s.meta.status === "upcoming" && (
+                <Badge variant="warning">Soon</Badge>
+              )}
             </button>
           ))}
         </div>
@@ -169,7 +217,16 @@ export default function App() {
 
         {/* Section nav */}
         <nav style={{ padding: "8px 8px 16px", flex: 1, overflowY: "auto" }}>
-          <div style={{ fontSize: "11px", color: "#b0a89f", textTransform: "uppercase", letterSpacing: "0.5px", padding: "8px 12px 6px", fontWeight: 700 }}>
+          <div
+            style={{
+              fontSize: "11px",
+              color: "#b0a89f",
+              textTransform: "uppercase",
+              letterSpacing: "0.5px",
+              padding: "8px 12px 6px",
+              fontWeight: 700,
+            }}
+          >
             {meta.title}
           </div>
           {meta.sections.map((s) => (
@@ -212,27 +269,69 @@ export default function App() {
       <div
         className="mobile-header"
         style={{
-          position: "fixed", top: 0, left: 0, right: 0, zIndex: 30,
-          background: "#ffffff", borderBottom: "1px solid #e8e4e0",
-          padding: "12px 16px", display: "flex", alignItems: "center", gap: 12,
+          position: "fixed",
+          top: 0,
+          left: 0,
+          right: 0,
+          zIndex: 30,
+          background: "#ffffff",
+          borderBottom: "1px solid #e8e4e0",
+          padding: "12px 16px",
+          display: "flex",
+          alignItems: "center",
+          gap: 12,
         }}
       >
         <button
           onClick={() => setSidebarOpen(!sidebarOpen)}
-          style={{ background: "none", border: "none", color: "#484646", fontSize: "20px", cursor: "pointer", padding: 0 }}
+          style={{
+            background: "none",
+            border: "none",
+            color: "#484646",
+            fontSize: "20px",
+            cursor: "pointer",
+            padding: 0,
+          }}
         >
           ☰
         </button>
-        <span style={{ fontSize: "15px", fontWeight: 700, color: "#484646" }}>🍪 Rugpull Bakery</span>
-        <span style={{ fontSize: "12px", color: "#9a918a", marginLeft: "auto" }}>{meta.title}</span>
+        <span style={{ fontSize: "15px", fontWeight: 700, color: "#484646" }}>
+          🍪 Rugpull Bakery
+        </span>
+        <span
+          style={{ fontSize: "12px", color: "#9a918a", marginLeft: "auto" }}
+        >
+          {meta.title}
+        </span>
       </div>
 
-      <main className="main-content" style={{ flex: 1, maxWidth: 780, padding: "40px 32px 80px", margin: "0 auto" }}>
+      <main
+        className="main-content"
+        style={{
+          flex: 1,
+          maxWidth: 780,
+          padding: "40px 32px 80px",
+          margin: "0 auto",
+        }}
+      >
         <Component activeSection={activeSection} />
 
-        <div style={{ marginTop: 64, padding: "24px 0", borderTop: "1px solid #e8e4e0", textAlign: "center" }}>
+        <div
+          style={{
+            marginTop: 64,
+            padding: "24px 0",
+            borderTop: "1px solid #e8e4e0",
+            textAlign: "center",
+          }}
+        >
           <p style={{ fontSize: "13px", color: "#b0a89f" }}>
-            Rugpull Bakery on Abstract · <a href="https://www.rugpullbakery.com" style={{ color: "#35b0e4", textDecoration: "none" }}>rugpullbakery.com</a>
+            Rugpull Bakery on Abstract ·{" "}
+            <a
+              href="https://www.rugpullbakery.com"
+              style={{ color: "#35b0e4", textDecoration: "none" }}
+            >
+              rugpullbakery.com
+            </a>
           </p>
         </div>
       </main>
