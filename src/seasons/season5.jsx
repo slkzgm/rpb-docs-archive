@@ -13,18 +13,12 @@ import {
   Changelog,
 } from "../components";
 
-// Keep the draft content in place, but do not surface Player Skills for S5 unless plans change.
-const SHOW_SEASON5_PLAYER_SKILLS = false;
-
 const season5Sections = [
   { id: "s5-overview", title: "Overview", icon: "🍞" },
   { id: "s5-payouts", title: "Payouts & Score", icon: "🏆" },
   { id: "s5-combat", title: "Rugs, Parity & Caps", icon: "⚔️" },
   { id: "s5-calculator", title: "Score Calculator", icon: "🧮" },
   { id: "s5-governance", title: "Bakery Governance", icon: "🏠" },
-  ...(SHOW_SEASON5_PLAYER_SKILLS
-    ? [{ id: "s5-skills", title: "Player Skills", icon: "✨" }]
-    : []),
   { id: "s5-upgrades", title: "Bakery Upgrades", icon: "⬆️" },
 ];
 
@@ -32,27 +26,10 @@ export const meta = {
   id: "season-5",
   number: 5,
   title: "Season 5",
-  subtitle: SHOW_SEASON5_PLAYER_SKILLS
-    ? "Score-weighted payouts, bakery governance, personal skills, and shared upgrades"
-    : "Score-weighted payouts, bakery governance, and shared upgrades",
+  subtitle: "Score-weighted payouts, bakery governance, and shared upgrades",
   status: "upcoming",
   sections: season5Sections,
 };
-
-const playerSkillsChangelogEntries = [
-  {
-    type: "added",
-    description: "Players choose one personal skill after creating or joining a bakery from three random options",
-  },
-  {
-    type: "added",
-    description: "A new Skills store tab lets players buy and activate a specific skill from the full pool for a large cookie cost",
-  },
-  {
-    type: "changed",
-    description: "Only one personal skill can be active at a time; activating a new skill replaces the old one after confirmation",
-  },
-];
 
 const changelog = [
   {
@@ -79,7 +56,6 @@ const changelog = [
     type: "changed",
     description: "Once baking opens, bakeries can bake every 5 blocks",
   },
-  ...(SHOW_SEASON5_PLAYER_SKILLS ? playerSkillsChangelogEntries : []),
   {
     type: "added",
     description: "Four shared bakery upgrades create bakery-wide progression and permanent seasonal effects",
@@ -240,110 +216,6 @@ const joinFlowSteps = [
   },
 ];
 
-const skillLoopSteps = [
-  {
-    step: "1",
-    title: "Create or join a bakery",
-    detail:
-      "Immediately after bakery entry, the player is shown three skills randomly selected from the available pool.",
-  },
-  {
-    step: "2",
-    title: "Choose one personal skill",
-    detail:
-      "The selected skill becomes that user's active personal advantage for the bakery.",
-  },
-  {
-    step: "3",
-    title: "Play with one active skill",
-    detail:
-      "Only one skill can be active at a time, so each user makes a meaningful tradeoff instead of stacking every perk.",
-  },
-  {
-    step: "4",
-    title: "Buy a specific skill later",
-    detail:
-      "A new Skills tab in the store lets late-game players spend a large number of cookies to pick from the full skill pool.",
-  },
-  {
-    step: "5",
-    title: "Confirm replacement",
-    detail:
-      "Activating a purchased skill asks the player to confirm that the previous active skill will be cleared.",
-  },
-];
-
-const skillRuleRows = [
-  {
-    rule: "Initial roll",
-    behavior: "Three random skills per user after creating or joining a bakery",
-    reason: "Your first skill choice can immediately shape your bakery's mix of production, boosts, rugs, and defense",
-  },
-  {
-    rule: "Active limit",
-    behavior: "One active skill per player",
-    reason: "You choose the advantage that matters most instead of stacking every perk",
-  },
-  {
-    rule: "Store purchase",
-    behavior: "Players can buy a specific skill from the full pool for a large cookie cost",
-    reason: "Late-game players can grind toward the exact skill that best helps their bakery",
-  },
-  {
-    rule: "Repeat purchase scaling",
-    behavior: "Skill price can increase each time a player buys another skill",
-    reason: "Swapping repeatedly becomes expensive, so each purchase matters",
-  },
-  {
-    rule: "Replacement prompt",
-    behavior: "Buying or activating a new skill clears the previous active skill after confirmation",
-    reason: "You get a warning before losing your current active skill",
-  },
-];
-
-const skillSummaryRows = [
-  {
-    name: "Sweeper",
-    effect: "Free Cleanup Crew boost every X hours",
-    category: "Defense",
-  },
-  {
-    name: "Perfectionist",
-    effect: "Bake at X times the regular rate",
-    category: "Production",
-  },
-  {
-    name: "Lucky",
-    effect: "+X% chance of hitting a boost",
-    category: "Boosts",
-  },
-  {
-    name: "Evil",
-    effect: "+X% chance of hitting a rug",
-    category: "Rugs",
-  },
-  {
-    name: "Trailblazer",
-    effect: "Can activate 1 extra boost if the bakery is already at max boosts",
-    category: "Boosts",
-  },
-  {
-    name: "Booster",
-    effect: "Boosts cost X% less",
-    category: "Boosts",
-  },
-  {
-    name: "Saboteur",
-    effect: "Rugs cost X% less",
-    category: "Rugs",
-  },
-  {
-    name: "Guardian",
-    effect: "Rugs against the bakery last X% less time",
-    category: "Defense",
-  },
-];
-
 const sizeScalingRows = [
   {
     members: "1-10 committed members",
@@ -412,11 +284,9 @@ export default function Season5({ activeSection }) {
           <P>
             Season 5 brings grouped bakeries back to the center of the game,
             but with stronger governance and clearer long-term progression. The
-            season focuses on {SHOW_SEASON5_PLAYER_SKILLS ? "five" : "four"} major buckets: score-based payouts,
+            season focuses on four major buckets: score-based payouts,
             persistent rugs and parity systems, controlled bakery admission,
-            {SHOW_SEASON5_PLAYER_SKILLS
-              ? " personal skills, and shared bakery upgrades."
-              : " and shared bakery upgrades."}
+            and shared bakery upgrades.
           </P>
           <P>
             Group play has more room for planning this season. Leaders get
@@ -440,9 +310,6 @@ export default function Season5({ activeSection }) {
             <StatCard label="Bakery Size" value="50" sub="member cap" />
             <StatCard label="Placement Pool" value="100%" sub="top 10 only, score-weighted" />
             <StatCard label="Baking Cadence" value="5 blocks" sub="once baking opens" />
-            {SHOW_SEASON5_PLAYER_SKILLS && (
-              <StatCard label="Skill Choices" value="3" sub="random options on entry" />
-            )}
             <StatCard label="Shared Upgrades" value="4" sub="permanent bakery-wide unlocks" />
           </div>
 
@@ -480,13 +347,6 @@ export default function Season5({ activeSection }) {
               accent="#f59e0b"
               description="Bakeries can form before baking begins, giving players a fairer start across timezones."
             />
-            {SHOW_SEASON5_PLAYER_SKILLS && (
-              <FeatureCard
-                title="Player Skills"
-                accent="#e5719a"
-                description="Each player selects one active skill, either from three random entry options or later by paying for a specific store skill."
-              />
-            )}
           </div>
 
           <SubTitle>Changelog</SubTitle>
@@ -859,114 +719,6 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Request-based entry, passwords, and delegated approvals work best
             together. Larger groups can stay organized while still choosing how
             open or selective they want their bakery to be.
-          </Callout>
-        </>
-      )}
-
-      {SHOW_SEASON5_PLAYER_SKILLS && activeSection === "s5-skills" && (
-        <>
-          <SectionTitle>Player Skills</SectionTitle>
-          <P>
-            Player Skills are a personal advantage layer on top of the core
-            bakery game. Right after a user creates or joins a bakery, they
-            choose one skill from three random options pulled from the available
-            pool.
-          </P>
-          <P>
-            Your skill affects how you help the bakery. Different member skill
-            mixes can push bakeries toward stronger baking, cheaper support,
-            better rug pressure, or stronger defense. Later in the season, you
-            can spend a large amount of cookies to buy a specific skill from the
-            full pool.
-          </P>
-
-          <Callout type="tip" title="One active skill">
-            You can only have one active skill at a time. If you activate a new
-            skill, the old one is cleared after you confirm the swap.
-          </Callout>
-
-          <SubTitle>Skill Choice Loop</SubTitle>
-          <div
-            style={{
-              display: "grid",
-              gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))",
-              gap: 12,
-              marginBottom: 24,
-            }}
-          >
-            {skillLoopSteps.map((item) => (
-              <StepCard
-                key={item.step}
-                step={item.step}
-                title={item.title}
-                detail={item.detail}
-              />
-            ))}
-          </div>
-
-          <SubTitle>Core Rules</SubTitle>
-          <TableWrapper>
-            <thead>
-              <tr>
-                <Th>Rule</Th>
-                <Th>What Happens</Th>
-                <Th>Why It Matters</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {skillRuleRows.map((row) => (
-                <tr key={row.rule}>
-                  <Td highlight>{row.rule}</Td>
-                  <Td>{row.behavior}</Td>
-                  <Td>{row.reason}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrapper>
-
-          <SubTitle>Example Skill Pool</SubTitle>
-          <TableWrapper>
-            <thead>
-              <tr>
-                <Th>Skill</Th>
-                <Th>Effect</Th>
-                <Th>Category</Th>
-              </tr>
-            </thead>
-            <tbody>
-              {skillSummaryRows.map((row) => (
-                <tr key={row.name}>
-                  <Td highlight>{row.name}</Td>
-                  <Td>{row.effect}</Td>
-                  <Td>{row.category}</Td>
-                </tr>
-              ))}
-            </tbody>
-          </TableWrapper>
-
-          <SubTitle>Skills Store Tab</SubTitle>
-          <P>
-            The store has a Skills tab where you can buy a specific skill from
-            the full pool. This is expensive, and the price can increase after
-            each skill purchase.
-          </P>
-          <P>
-            Buying a new skill activates it and removes your previous active
-            skill. You will be asked to confirm before the swap is completed.
-          </P>
-
-          <SubTitle>Member Visibility</SubTitle>
-          <P>
-            Active skills are visible on bakery member lists and join requests.
-            Founders and managers can evaluate applicants and current members
-            based on the skill they bring to the bakery, not only their raw
-            activity.
-          </P>
-
-          <Callout type="info" title="Skills Shape Bakery Identity">
-            Skills are part of bakery composition. A member's active skill can
-            affect boost planning, rug strategy, defensive coverage, and join
-            decisions.
           </Callout>
         </>
       )}

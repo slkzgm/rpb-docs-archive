@@ -17,13 +17,9 @@ const seasons = [
 
 const generalEntry = { meta: generalMeta, Component: General };
 const allEntries = [generalEntry, ...seasons];
-const sectionAliases = {
-  "s5-jobs": "s5-skills",
-};
 
 function resolveFromHash(hash) {
-  const rawId = hash.replace("#", "");
-  const id = sectionAliases[rawId] || rawId;
+  const id = hash.replace("#", "");
   if (!id) return { page: "general", section: generalMeta.sections[0].id };
   for (const entry of allEntries) {
     const match = entry.meta.sections.find((s) => s.id === id);
