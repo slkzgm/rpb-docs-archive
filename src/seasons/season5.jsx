@@ -221,19 +221,19 @@ const sizeScalingRows = [
     members: "1-10 committed members",
     multiplier: "1.00x",
     cookieCap: "max(10%, 1 / committed members)",
-    bonus: "+0",
+    contributors: "all committed members",
   },
   {
     members: "11-25 committed members",
     multiplier: "2.50x",
     cookieCap: "7.5% of cookie goal",
-    bonus: "+2",
+    contributors: "14",
   },
   {
     members: "26-50 committed members",
     multiplier: "5.00x",
     cookieCap: "5% of cookie goal",
-    bonus: "+4",
+    contributors: "20",
   },
 ];
 
@@ -249,29 +249,25 @@ const upgradeRows = [
     name: "Upgraded Oven",
     effect: "+5% bakery bake output; incoming rugs are 5% less severe",
     actions: "1,500 bake actions",
-    cookies: "1,500,000 cookies",
-    contributors: "12",
+    cookies: "1,750,000 cookies",
   },
   {
     name: "Propaganda Office",
     effect: "Boosts cost 10% less; +3 percentage points boost success chance",
     actions: "360 successful boosts",
     cookies: "3,000,000 cookies",
-    contributors: "10",
   },
   {
     name: "Robotic Cleaners",
     effect: "Cleanup Crew costs 20% less; incoming rugs expire 15% faster",
     actions: "40 cleanup actions",
     cookies: "1,200,000 cookies",
-    contributors: "8",
   },
   {
     name: "Sabotage Workshop",
     effect: "Rugs cost 10% less; +3 percentage points rug success chance against parity-or-stronger targets only",
     actions: "140 successful parity-or-stronger rugs",
     cookies: "1,400,000 cookies",
-    contributors: "10",
   },
 ];
 
@@ -817,7 +813,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
                 <Th>Bakery Size Band</Th>
                 <Th align="right">Size Multiplier</Th>
                 <Th>Per-Player Cookie Cap</Th>
-                <Th align="right">Unique Contributor Bonus</Th>
+                <Th align="right">Unique Contributors</Th>
               </tr>
             </thead>
             <tbody>
@@ -826,7 +822,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
                   <Td highlight>{row.members}</Td>
                   <Td align="right">{row.multiplier}</Td>
                   <Td>{row.cookieCap}</Td>
-                  <Td align="right">{row.bonus}</Td>
+                  <Td align="right">{row.contributors}</Td>
                 </tr>
               ))}
             </tbody>
@@ -844,10 +840,11 @@ score_scaler(day) = 1 + (0.05 * day)`}
             a subset unlocked.
           </P>
           <P>
-            Some upgrades are deliberately heavier choices. Propaganda Office
-            has the highest base requirements because boost efficiency is a
-            broad strategic advantage, so chasing it slows a bakery's path to
-            later levels.
+            Some upgrades are deliberately heavier choices. Upgraded Oven is
+            priced as a premium production path because bake output compounds
+            across every future bake, while Propaganda Office remains the
+            highest base cookie gate because boost efficiency is the most
+            obvious action-economy upgrade to chase.
           </P>
           <TableWrapper>
             <thead>
@@ -874,15 +871,20 @@ score_scaler(day) = 1 + (0.05 * day)`}
             upgrades are harder than earlier ones.
           </P>
           <P>
-            In the 1-10 committed-member band, the per-player cookie cap expands
-            only enough for all committed members together to be able to finish
-            the cookie requirement. Larger bakeries keep stricter caps so no
-            single member can carry a shared upgrade.
+            In the 1-10 committed-member band, every committed member must
+            contribute to the unlock. Larger bakeries keep stricter cookie caps
+            and contributor requirements so no single member can carry a shared
+            upgrade.
           </P>
           <P>
             Size multipliers are intentionally simple. Small bakeries use the
             base target, mid-size bakeries pay more, and full bakeries pay the
             most because they have more committed bakers contributing.
+          </P>
+          <P>
+            Unique contributors are intentionally the same for every upgrade.
+            The requirement scales only by committed bakery size, so teams do
+            not need to learn a different contributor target for each upgrade.
           </P>
           <div
             style={{
@@ -936,7 +938,6 @@ score_scaler(day) = 1 + (0.05 * day)`}
                 <Th>Effect</Th>
                 <Th align="right">Base Action Goal</Th>
                 <Th align="right">Base Cookie Goal</Th>
-                <Th align="right">Base Unique Contributors</Th>
               </tr>
             </thead>
             <tbody>
@@ -946,7 +947,6 @@ score_scaler(day) = 1 + (0.05 * day)`}
                   <Td>{row.effect}</Td>
                   <Td align="right">{row.actions}</Td>
                   <Td align="right">{row.cookies}</Td>
-                  <Td align="right">{row.contributors}</Td>
                 </tr>
               ))}
             </tbody>
