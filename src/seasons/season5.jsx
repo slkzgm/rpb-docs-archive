@@ -880,10 +880,11 @@ final cookie target = base cookie goal * size multiplier * unlock-order multipli
           </Code>
           <P>
             In the 1-10 committed-member band, every committed member must
-            contribute to the unlock. Larger bakeries use the same
-            unique-contributor gate for action and cookie progress, while
-            stricter per-contributor cookie caps can require more members to
-            help fund the cookie target.
+            contribute to the unlock. Larger bakeries have higher contributor
+            requirements in their size band, and action and cookie progress use
+            that same size-band contributor gate. Stricter per-contributor
+            cookie caps can still require more members to help fund the cookie
+            target.
           </P>
           <P>
             Small bakeries use the base target. Mid-size bakeries use the 2.50x
@@ -1182,14 +1183,12 @@ function ScoreCalculator() {
     <>
       <SectionTitle>Score Calculator</SectionTitle>
       <P>
-        This calculator answers a narrow Season 5 question: if a bakery bakes a
-        given number of cookies on a selected day, how much score does that add
-        under the seasonal score scaler?
+        Use this calculator to see how much score a planned bake adds on a
+        selected day under the seasonal score scaler.
       </P>
       <P>
-        It does not try to simulate an entire bakery's full-season score path.
-        Use it to compare the score value of the same cookie amount across
-        different season days.
+        Compare the same cookie amount across different season days to see how
+        later baking changes score value.
       </P>
 
       <div
@@ -1218,7 +1217,7 @@ function ScoreCalculator() {
           step={1}
           onChange={setDayOfSeason}
           accent="#e5719a"
-          helper="Season 5 assumes a 7-day season"
+          helper="Season 5 is a 7-day season"
         />
       </div>
 
