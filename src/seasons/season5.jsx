@@ -212,7 +212,7 @@ const joinFlowSteps = [
   },
 ];
 
-const BASE_UNIQUE_CONTRIBUTORS = 10;
+const SMALL_BAKERY_UNIQUE_CONTRIBUTORS = 10;
 
 const sizeScalingRows = [
   {
@@ -222,6 +222,8 @@ const sizeScalingRows = [
     sizeMultiplier: 1,
     multiplier: "1.00x",
     perPlayerCookieCapShare: 0.1,
+    uniqueContributorTarget: 10,
+    actionCap: "Target / committed members",
     cookieCap: "At least 10% of cookie target",
     contributors: "Up to 10 committed members",
   },
@@ -232,8 +234,10 @@ const sizeScalingRows = [
     sizeMultiplier: 2.5,
     multiplier: "2.50x",
     perPlayerCookieCapShare: 0.075,
+    uniqueContributorTarget: 15,
+    actionCap: "1 / 15 of action target",
     cookieCap: "At least 7.5% of cookie target",
-    contributors: "10 committed members",
+    contributors: "15 committed members",
   },
   {
     members: "26-50 committed members",
@@ -242,8 +246,10 @@ const sizeScalingRows = [
     sizeMultiplier: 5,
     multiplier: "5.00x",
     perPlayerCookieCapShare: 0.05,
+    uniqueContributorTarget: 20,
+    actionCap: "5% of action target",
     cookieCap: "5% of cookie target",
-    contributors: "10 committed members",
+    contributors: "20 committed members",
   },
 ];
 
@@ -749,7 +755,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
             <FeatureCard
               title="Action Goal"
               accent="#35b0e4"
-              description="Complete a themed number of qualifying actions for that upgrade."
+              description="Complete enough qualifying actions, with progress spread across the required contributors."
             />
             <FeatureCard
               title="Cookie Goal"
@@ -759,7 +765,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
             <FeatureCard
               title="Unique Contributors"
               accent="#e5719a"
-              description="Meet a minimum number of distinct bakery members contributing to the unlock."
+              description="Meet the required number of committed contributors for both action progress and cookie progress."
             />
           </div>
 
@@ -794,23 +800,26 @@ score_scaler(day) = 1 + (0.05 * day)`}
           <P>
             Upgrade requirements scale by committed bakery size. Committed
             bakery size means the number of committed members in the bakery.
+            A 50-person bakery has larger targets than a 10-person bakery, but
+            it also has more committed members who can contribute.
           </P>
           <P>
-            A committed member is a player who has been in the bakery for at
-            least 24 hours after baking starts and has completed at least 10
-            qualifying actions for that bakery after baking starts. Formation
-            time does not count toward the 24-hour requirement.
+            A committed member is a player who has completed at least 10
+            qualifying actions for that bakery after baking starts.
           </P>
           <P>
             Upgrade progress can start once baking starts, but only committed
             members count toward size bands, unique contributor requirements,
-            and per-player cookie caps.
+            per-player action caps, and per-player cookie caps. Action and
+            cookie caps are applied separately to each committed contributor for
+            each upgrade.
           </P>
           <TableWrapper>
             <thead>
               <tr>
                 <Th>Bakery Size Band</Th>
                 <Th align="right">Size Multiplier</Th>
+                <Th>Per-Player Action Cap</Th>
                 <Th>Per-Player Cookie Cap</Th>
                 <Th align="right">Unique Contributors</Th>
               </tr>
@@ -820,6 +829,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
                 <tr key={row.members}>
                   <Td highlight>{row.members}</Td>
                   <Td align="right">{row.multiplier}</Td>
+                  <Td>{row.actionCap}</Td>
                   <Td>{row.cookieCap}</Td>
                   <Td align="right">{row.contributors}</Td>
                 </tr>
@@ -870,18 +880,21 @@ final cookie target = base cookie goal * size multiplier * unlock-order multipli
           </Code>
           <P>
             In the 1-10 committed-member band, every committed member must
-            contribute to the unlock. Larger bakeries use the same shared
-            unique-contributor gate, but stricter cookie caps still force
-            broader participation.
+            contribute to the unlock. Larger bakeries use the same
+            unique-contributor gate for action and cookie progress, while
+            stricter per-contributor cookie caps can require more members to
+            help fund the cookie target.
           </P>
           <P>
             Small bakeries use the base target. Mid-size bakeries use the 2.50x
             size multiplier, and full bakeries use the 5.00x size multiplier.
           </P>
           <P>
-            Each unlock needs up to {BASE_UNIQUE_CONTRIBUTORS} committed
-            contributors. If a bakery has fewer than {BASE_UNIQUE_CONTRIBUTORS}{" "}
-            committed members, every committed member must contribute.
+            Unique contributor requirements scale by size band. Small bakeries
+            need up to {SMALL_BAKERY_UNIQUE_CONTRIBUTORS} committed
+            contributors, mid-size bakeries need 15, and full bakeries need 20.
+            If a bakery has fewer committed members than its band requires,
+            every committed member must contribute.
           </P>
           <div
             style={{
@@ -904,7 +917,7 @@ final cookie target = base cookie goal * size multiplier * unlock-order multipli
             <FeatureCard
               title="Contribution Limits"
               accent="#e5719a"
-              description="Per-player cookie caps and contributor requirements keep upgrades team-driven."
+              description="Each committed contributor has their own action and cookie caps for each upgrade."
             />
           </div>
 
@@ -1037,7 +1050,7 @@ function UpgradeTargetCalculator() {
   const unlockOrder = getUnlockOrder(clampedUnlockedCount);
   const uniqueContributorGate = Math.min(
     clampedCommittedMembers,
-    BASE_UNIQUE_CONTRIBUTORS,
+    sizeBand.uniqueContributorTarget,
   );
   const calculatorRows = upgradeRows.map((upgrade) => {
     const cookieGoal =
@@ -1048,14 +1061,16 @@ function UpgradeTargetCalculator() {
       sizeBand.perPlayerCookieCapShare,
       1 / clampedCommittedMembers,
     );
-    const perBakerCap = cookieGoal * capShare;
+    const perBakerActionCap = actionGoal / uniqueContributorGate;
+    const perBakerCookieCap = cookieGoal * capShare;
     const capDrivenContributorMinimum = Math.ceil(1 / capShare);
 
     return {
       ...upgrade,
       actionGoal,
       cookieGoal,
-      perBakerCap,
+      perBakerActionCap,
+      perBakerCookieCap,
       capDrivenContributorMinimum,
       practicalContributorMinimum: Math.max(
         uniqueContributorGate,
@@ -1116,7 +1131,7 @@ function UpgradeTargetCalculator() {
         <StatCard
           label="Unique Gate"
           value={formatWholeNumber(uniqueContributorGate)}
-          sub={`base ${BASE_UNIQUE_CONTRIBUTORS}, capped by committed bakers`}
+          sub={`${sizeBand.uniqueContributorTarget} for this size band`}
         />
       </div>
 
@@ -1125,9 +1140,9 @@ function UpgradeTargetCalculator() {
           <tr>
             <Th>Upgrade</Th>
             <Th align="right">Action Goal</Th>
+            <Th align="right">Per-Baker Action Cap</Th>
             <Th align="right">Cookie Goal</Th>
             <Th align="right">Per-Baker Cookie Cap</Th>
-            <Th align="right">Contributor Gate</Th>
             <Th align="right">Minimum Bakers Needed</Th>
           </tr>
         </thead>
@@ -1136,9 +1151,9 @@ function UpgradeTargetCalculator() {
             <tr key={row.name}>
               <Td highlight>{row.name}</Td>
               <Td align="right">{formatWholeNumber(row.actionGoal)}</Td>
+              <Td align="right">{formatWholeNumber(row.perBakerActionCap)}</Td>
               <Td align="right">{formatWholeNumber(row.cookieGoal)}</Td>
-              <Td align="right">{formatWholeNumber(row.perBakerCap)}</Td>
-              <Td align="right">{formatWholeNumber(uniqueContributorGate)}</Td>
+              <Td align="right">{formatWholeNumber(row.perBakerCookieCap)}</Td>
               <Td align="right">
                 {formatWholeNumber(row.practicalContributorMinimum)}
               </Td>
