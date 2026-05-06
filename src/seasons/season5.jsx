@@ -503,8 +503,10 @@ score_scaler(day) = 1 + (0.05 * day)`}
             Once baking opens, each baker can bake every <strong>5 blocks</strong>.
             Auto-baking follows that faster per-baker cadence for players who
             leave it on. Bakeries can have up to <strong>50 members</strong>,
-            but boost and rug stacking limits are unchanged, so the faster bake
-            window does not mean unlimited overlapping boosts or rugs.
+            but active-effect limits are unchanged: each bakery can have only{" "}
+            <strong>one active boost</strong> and{" "}
+            <strong>one active rug</strong> at a time. Boosts do not stack with
+            other boosts, and rugs do not stack with other rugs.
           </P>
 
           <SubTitle>Rug Matchup Multiplier</SubTitle>
