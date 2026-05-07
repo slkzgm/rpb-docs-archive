@@ -738,7 +738,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
           </P>
           <P>
             A bakery's level is equal to the number of shared upgrades it has
-            unlocked.
+            unlocked +1.
           </P>
 
           <div
@@ -749,7 +749,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
               marginBottom: 24,
             }}
           >
-            <StatCard label="Bakery Level" value="0-4" sub="equal to upgrades unlocked" />
+            <StatCard label="Bakery Level" value="1-5" sub="equal to upgrades unlocked +1" />
             <StatCard label="Unlock Gates" value="3" sub="actions, cookies, contributors" />
             <StatCard label="Shared Upgrades" value="4" sub="same set for every bakery" />
             <StatCard label="Scaling Inputs" value="2" sub="bakery size and unlock order" />
@@ -861,7 +861,7 @@ score_scaler(day) = 1 + (0.05 * day)`}
             multiplier.
           </P>
           <P>
-            Full Bakery Level 4 requires all four shared upgrades. Bakeries can
+            Full Bakery Level 5 requires all four shared upgrades. Bakeries can
             still finish the season with partial progress or a subset of
             upgrades unlocked.
           </P>
