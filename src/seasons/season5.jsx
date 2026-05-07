@@ -411,6 +411,20 @@ export default function Season5({ activeSection }) {
   * total_prize_pool`}
             </pre>
           </Code>
+
+          <SubTitle>Member Payout Split</SubTitle>
+          <P>
+            Inside a qualified bakery, member payout is proportional to each
+            member's final score contribution to that bakery. This uses score,
+            not raw cookies, so the daily score scaler is already included.
+          </P>
+          <Code>
+            <pre style={{ margin: 0, whiteSpace: "pre-wrap" }}>
+{`member payout =
+  bakery_placement_payout
+  * (member_final_score_contribution / bakery_final_score)`}
+            </pre>
+          </Code>
           <TableWrapper>
             <thead>
               <tr>
